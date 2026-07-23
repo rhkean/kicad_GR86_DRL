@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "GR86_DRL")(type "KiCad")(uri "${KIPRJMOD}/GR86_DRL.pretty")(options "")(descr ""))
+)
