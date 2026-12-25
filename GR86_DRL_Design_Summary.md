@@ -1,5 +1,5 @@
 # GR86 Lighting Boards — Combined Design Summary
-*Last updated: July 2026 — merged from separate DRL and DemonEye design documents. Vehicle context, OEM reverse-engineering, and shared circuit topology consolidated into one location; board-specific sections reference back to it rather than duplicating. Two open architectural questions surfaced during the merge are flagged inline — see [Merge Notes / Open Questions](#merge-notes--open-questions) at the end.*
+*DRL sections updated 25 December 2026 to match the July 2026 schematic and board (five TPSM33620-Q1 converters per board), with a new board-level thermal budget. DemonEye sections unchanged since July 2026 — merged from separate DRL and DemonEye design documents. Vehicle context, OEM reverse-engineering, and shared circuit topology consolidated into one location; board-specific sections reference back to it rather than duplicating. Two open architectural questions surfaced during the merge are flagged inline — see [Merge Notes / Open Questions](#merge-notes--open-questions) at the end.*
  
 ---
  
@@ -18,6 +18,7 @@
   - [QLSP06RGBXWAJ LED Package](#qlsp06rgbxwaj-led-package)
 - [Part 1 — DRL Replacement Board](#part-1--drl-replacement-board)
   - [Power Architecture](#power-architecture-drl)
+  - [Thermal Budget (DRL)](#thermal-budget-drl)
   - [Buck Converter Design](#buck-converter-design)
   - [LED Circuit Architecture (DRL)](#led-circuit-architecture-drl)
   - [Protection Components (DRL)](#protection-components-drl)
@@ -41,7 +42,7 @@
  
 Two custom lighting boards for a 2024 Toyota GR86 MT Premium with Performance Package, both tapping power and (for DemonEye) control signals from the same OEM headlamp driver board connector:
  
-1. **DRL Replacement Board** — replaces the OEM DRL (Daytime Running Light) board. 280mm × 34.5mm, 11 × QLSP06RGBXWAJ RGBW LEDs at 1040 mil (26.416mm) pitch (fixed by lens refractor geometry), driven by a WS2814B/BCR421UFDQ/CSD25501F3 architecture from an existing ESP32-S3/WLED system.
+1. **DRL Replacement Board** — replaces the OEM DRL (Daytime Running Light) board. About 300mm × 35mm, tapered, 11 × QLSP06RGBXWAJ RGBW LEDs at 1040 mil (26.416mm) pitch (fixed by lens refractor geometry), driven by a WS2814B/BCR421UFDQ/CSD25501F3 architecture from an existing ESP32-S3/WLED system.
 2. **DemonEye Board** — small supplementary decorative light. Aluminum-core PCB, target 15mm×15mm LED/mounting area (overall board closer to 15.5mm×35mm including connector), 3 × QLSP06RGBXWAJ RGBW LEDs wired in series per channel, driven by a single WS2814F/BCR421UFDQ/CSD25501F3 architecture, same WLED control system as DRL.
 Both boards share the same LED part, the same constant-current regulation topology (BCR421UFDQ + CSD25501F3), and — per current understanding — the same vehicle power tap point. See [Shared Circuit Building Blocks](#shared-circuit-building-blocks) for the common topology, and [Merge Notes / Open Questions](#merge-notes--open-questions) for an open question about DemonEye's power tap that surfaced during this merge.
  
@@ -126,7 +127,7 @@ The OEM DRL board uses a **S4PJ-style** (Vishay, 4A rectifier, TO-277A/SMPC flat
 | Continuous Pd at 70°C ambient | 2089mW |
 | Architecture | Controller + external FET + external inductor (distributed dissipation) |
  
-**Significance:** This is an existence proof that a 150°C Tj part with distributed dissipation architecture can operate reliably in this exact sealed headlamp enclosure — validating both the LMR51460F-Q1 thermal target (DRL board) and the external inductor architectural decision.
+**Significance:** This is an existence proof that a 150°C Tj part with distributed dissipation architecture can operate reliably in this exact sealed headlamp enclosure. It does not validate the DRL board's total heat: the OEM LED string takes at most about 8W (250mA × 32V), and its converter is on a separate board. See [Thermal Budget (DRL)](#thermal-budget-drl).
  
 ---
  
@@ -163,6 +164,8 @@ Rail ──────────── CSD25501F3 Source (internal 10kΩ RC c
 $$R_{EXT} = \frac{R_{INT} \times R_{parallel}}{R_{INT} - R_{parallel}}, \quad R_{parallel} = \frac{V_{DROP}}{I_{OUT}}$$
  
 Where $R_{INT}$ = 95Ω typ, $V_{DROP}$ = 0.95V typ (datasheet spec, 10mA test condition — used here specifically for the REXT-setting formula, which is a different application than headroom/margin checking below).
+ 
+**The formula overestimates at higher currents.** The datasheet lists only 150mA typ at 5.1Ω, where the formula gives 196mA. Above roughly 50mA, use the datasheet's REXT vs. IOUT curve. $V_{DROP}$ is also the voltage across Rext, so Rext dissipates about $V_{DROP}^2/R_{EXT}$ and must be rated for it.
  
 **BCR421UFDQ headroom/margin checking — separate spec, do not confuse with the above:** the applicable spec for checking whether a channel has enough voltage headroom to stay in regulation at real operating currents ($I_{OUT}$ > 18mA, true for every channel on both boards) is $V_{OUT(MIN)}$ = 1.4V typ — **not** the 0.95V $V_{DROP}$ figure used in the REXT formula above. These are two distinct datasheet specs used for two distinct purposes; see [Merge Notes / Open Questions](#merge-notes--open-questions) for a flag on making sure this distinction is applied consistently everywhere it's used.
  
@@ -201,127 +204,135 @@ Where $R_{INT}$ = 95Ω typ, $V_{DROP}$ = 0.95V typ (datasheet spec, 10mA test co
 **CLL line protection chain (in order from connector):**
 1. **Reverse polarity:** AS4PJHM3_A/H series rectifier (4A, AEC-Q101, TO-277A)
 2. **Transient suppression:** Vishay T15B22AHM3/I TVS (1500W, 18.8V standoff, 30.6V clamp, AEC-Q101, DO-221AA, 185°C Tj)
-3. **High-frequency bypass:** 100nF/50V X7R 0402
-4. **Bulk input capacitance:** 2× Samsung CL32B226KAJNNNE (22µF/25V/X7R/1210)
-5. **Buck converter:** LMR51460F-Q1
-**Current Budget (All Channels, 100% PWM):**
+3. **Input capacitors, at each converter:** 10µF/50V X7S 1210 + 100nF/50V X7R 0402
+4. **Buck converters:** 5× TPSM33620-Q1 per board, each supplying two or three LED circuits
  
-| Channel | Current per LED | × 11 | Total |
-|---------|----------------|------|-------|
-| White | 247.5mA | × 11 | 2.723A |
-| Red | 83.0mA | × 11 | 0.913A |
-| Green | 83.0mA | × 11 | 0.913A |
-| Blue | 83.0mA | × 11 | 0.913A |
-| WS2814B quiescent | ~5mA | × 11 | 0.055A |
-| **Total** | | | **5.517A** |
+| Converter (right / left board) | Rail | LEDs |
+|---|---|---|
+| U156 / U256 | +PS1 | 1, 2 |
+| U157 / U257 | +PS2 | 3, 4 |
+| U158 / U258 | +PS3 | 5, 6, 7 |
+| U159 / U259 | +PS4 | 8, 9 |
+| U160 / U260 | +PS5 | 10, 11 |
  
-**12V input current at 95% efficiency:**
-$$I_{12V} = \frac{5.4V \times 5.517A}{0.95 \times 12V} = 2.62A$$
+**Current budget at 100% PWM, per board.** "Curve" uses the BCR421 datasheet curve and is the expected value. "Formula" uses the REXT formula and is kept as an upper bound for sizing.
  
-**Wire sizing:** 18AWG minimum. **Fuse:** 5A.
+| | Curve | Formula |
+|---|---|---|
+| White, per LED | ~175mA | 247.5mA |
+| Red / green / blue, per LED, each | ~70mA | 83mA |
+| WS2814B + BCR421 enable current, per LED | ~15mA | ~15mA |
+| Two-LED converter, all channels | 0.80A | 1.02A |
+| Three-LED converter (PS3), all channels | 1.20A | 1.53A |
+| **Board total at 5.4V, all channels** | **4.4A** | **5.6A** |
+| Board total at 5.4V, white only | 2.0A | 2.8A |
+| 12V input current, all channels (14.1V / 12.08V) | 2.0A / 2.3A | 2.5A / 3.0A |
+ 
+**Wire sizing:** 18AWG was specified for the original connector. The JST PA contacts now used take smaller wire and are rated about 3A, so confirm both against the contact datasheet. **Fuse:** 5A protects 18AWG; recheck it if the wire gets smaller.
+ 
+### Thermal Budget (DRL)
+ 
+**Conclusion: total board heat is the limit, not the converters. Full brightness is not sustainable at 70°C, and brightness must be limited.** These are hand estimates, good to about ±35%, and need confirming on a prototype.
+ 
+**Limit used: 85°C board temperature.** The LED datasheet allows full current up to 85°C board temperature and none above it. The manufacturer's QLSP06RGBXWAJ-274 datasheet and LCSC's QLSP06RGBXWAJ datasheet both show this limit. At a 70°C enclosure temperature, that leaves only 15°C of rise.
+ 
+**Heat produced, per board, at 100% PWM and 14.1V in:**
+ 
+| Source | White only (curve) | All channels (curve) | All channels (formula) |
+|---|---|---|---|
+| LEDs (electrical, typ Vf) | 6.2W | 12.8W | 16.6W |
+| BCR421s, Rext and logic | 4.7W | 11.0W | 13.9W |
+| Buck converters (5) | 0.9W | 2.1W | 2.9W |
+| Input rectifier (~0.8V) | 0.7W | 1.6W | 2.0W |
+| **Total input** | **12.5W** | **27.5W** | **35.3W** |
+| **Heat left in the board** (20% of LED power leaves as light) | **11.3W** | **25.0W** | **32.0W** |
+ 
+**Heat the board can shed.** Board area is about 87cm² per side. With no conductive path out, both faces cool only by still air and radiation, assumed at 11W/m²K (range 8-15). That gives about 5.2°C/W board to air (3.8-7.2).
+ 
+| | White only (curve) | All channels (curve) | All channels (formula) |
+|---|---|---|---|
+| Estimated rise at 100% PWM | 59°C (43-81) | 131°C (96-180) | 168°C (123-231) |
+| Highest duty for 85°C board, 70°C air | **25%** (18-35) | **11%** (8-16) | 9% (6-12) |
+| Highest duty for 85°C board, 50°C air | 59% (43-81) | 27% (19-36) | 21% (15-28) |
+| Highest duty for 85°C board, 25°C air | about 100% (74-100) | 46% (33-62) | 36% (26-49) |
+ 
+In heat terms, the board can shed about 3W at 70°C, 7W at 50°C and 11W at 25°C. The large rises show that those settings are not usable; they are not predictions, because the parts would shut down or fail first.
+ 
+**What this means:**
+- The WLED power limit must be set, and it must hold if the controller resets or loses its settings. The board has no temperature sensor, so nothing on it reduces brightness as it heats up, apart from the BCR421's small current drop (-0.2%/°C).
+- A conductive path to metal, or a larger finned area, would raise the limit more than any component change.
+- Lowering the 5.4V rail would help. The BCR421s and Rext turn about 40% of the rail power into heat, but green, blue and white can need up to 3.6V + 1.4V = 5.0V, so there is little room.
+- The 70°C enclosure figure matters a great deal. Measure it with the board fitted.
+- **Mounting:** the board lies flat with the LEDs facing up into a light bar that turns the output 90°, inside a fully enclosed plastic housing. The back faces down, which traps warm air, so plan on the low end of the ranges above (about 18% white at 70°C). Assume no fan.
+- The board outline matches the mounting area, so nothing can extend past its edge. Any heatsink must fit under the board, within the outline, where it helps only modestly. The depth available there is still to be measured.
+ 
+**Converter temperature.** TPSM33620-Q1, limit 150°C, shutdown 168°C typ:
+ 
+| | Two-LED | Three-LED (PS3) |
+|---|---|---|
+| Load, all channels (curve / formula) | 0.80A / 1.02A | 1.20A / 1.53A |
+| Assumed efficiency | 92% | 91% / 90% |
+| Loss | 0.38W / 0.48W | 0.64W / 0.92W |
+| Rise above the board, at ~20°C/W | 8-10°C | 13-18°C |
+| **Junction with the board at 85°C** | **~95°C** | **~98-103°C** |
+ 
+- 20°C/W is TI's junction-to-board figure (16.3°C/W) plus an allowance for the board's insulating layer.
+- TI plots full efficiency curves only for 3.3V output. The values above are estimates from TI's 93.2% peak at 12V in, 5V out.
+- With the board held to 85°C, the converters have more than 45°C of margin.
+ 
+**BCR421 temperature.** White dissipates about 0.39W (0.46W at minimum Vf). At 35°C/W junction to lead, that is about 14-16°C above the board, so about 100°C with the board at 85°C.
+ 
+**Rext is overloaded and must change before ordering:**
+ 
+| | Fitted part | Rating | Dissipation at 100% PWM (curve / 0.95V formula) |
+|---|---|---|---|
+| White, 4.02Ω 0402 | RMCF0402FT4R02 | 62.5mW | **113mW / 225mW** |
+| Colours, 13Ω 0402 | AC0402FR-0713RL | 62.5mW | 49mW / 69mW |
+ 
+The white resistor is 1.8 to 3.6 times over its rating, before any derating for heat. A 0.5W part is the target for white. The colour resistors are marginal, so a 0.125W or larger part is the safe choice. Both need larger footprints than 0402 or a high-power part.
  
 ### Buck Converter Design
  
-**Component Selection:**
- 
-| Component | MPN | Manufacturer | Key Specs |
-|-----------|------------|--------------|-----------|
-| Buck IC | LMR51460F-Q1 | Texas Instruments | AEC-Q100, 4-36V in, 6A, WSON-12, FPWM, 150°C Tj, 160°C TSD |
-| Inductor | Wurth 744393465120 | Wurth Elektronik | 12µH ±20%, AEC-Q200, 6.6×6.4×6.1mm, 8.9A Irms, 9.8A Isat(30%), 22.8mΩ DCR typ, -55°C to +150°C |
- 
-**Why LMR51460F-Q1:**
-- WEBENCH thermal at 70°C ambient: Tj ≈ 106°C — adequate margin to 150°C limit
-- TPSM843620E (prior candidate) exceeded its 125°C Tj limit at same conditions (Tj ≈ 135°C)
-- External inductor separates major heat source from IC, distributing dissipation across more aluminum PCB area
-- FPWM mode: fixed 200kHz spectrum, simpler EMI filtering vs PFM variable frequency
-- **Note:** No frequency dithering/spread spectrum (unlike OEM MAX16833CAUE/V+). Accepted for one-off build with no EMC certification target. If switching noise causes practical issues, evaluate LM61460-Q1 (DRSS-capable) as replacement
-**Why Wurth 744393465120 (12µH):**
-- Fits within 8.64mm headlamp clearance (6.1mm tall vs 8.0mm for Coilcraft XAL8080) ✅
-- 6.6×6.4mm footprint vs 8.0×8.0mm for Coilcraft ✅
-- -55°C to +150°C operating range vs -40°C to +125°C for Coilcraft ✅
-- Coilcraft XAL8080-123MED has lower DCR (16.4mΩ vs 22.8mΩ) and runs ~4.3°C cooler at operating current, but height margin of only 0.44mm after solder is unacceptable
-- 12µH gives 27.3% ripple at 200kHz — within 30% target ✅
-**Inductor ripple current verification:**
-$$\Delta I_L = \frac{V_{OUT}(V_{IN} - V_{OUT})}{V_{IN} \times f_{SW} \times L} = \frac{5.4 \times (16-5.4)}{16 \times 200kHz \times 12\mu H} = \frac{57.24}{38.4} = 1.490A = 27.3\%$$
- 
-**Buck Converter Configuration:**
+**Five TPSM33620-Q1 modules replace the single 6A LMR51460F-Q1 of the earlier design.** The old schematic sheet is still in the repository but is not used.
  
 | Parameter | Value | Notes |
 |-----------|-------|-------|
-| Vin | 12-16V (TVS clamped) | From CLL pin |
-| Vout | 5.4V | Set by FB divider |
-| Iout max | 5.517A | Within 6A rating |
-| Switching frequency | 200kHz | Minimum frequency = minimum switching losses = maximum thermal margin |
-| Estimated efficiency | ~95% | At 200kHz vs 93.79% at 241kHz from WEBENCH |
-| Rfbt | 1kΩ (E96, 1%) — YAGEO AC0402FR-071KL | Low impedance for single-layer PCB noise immunity |
-| Rfbb | 174Ω (E96, 1%) — YAGEO AC0402FR-07174RL | Vout = 0.8V × (1 + 1k/174) = 5.40V |
-| Rt | 71.5kΩ (E96, 1%) — Ever Ohms Tech CR0402F71K5Q10Z | Sets 200kHz per LMR51460F-Q1 datasheet Table 7-1 |
-| Cboot | 100nF/50V X7R 0402 — Samsung CL05B104KB54PNC | Required external bootstrap cap between BOOT and SW pins; same part as Cinx (schematic confirms 50V-rated part used, not the originally-specified 16V Murata part) |
-| Cff | Not fitted | Not discussed in LMR51460F-Q1 datasheet; absent from WEBENCH BOM; at Rfbt=1kΩ the zero frequency would be >4MHz — no benefit |
-| PGOOD | GND or float | Datasheet: "If not used, PG can be left open or connected to GND." No pullup fitted. Tie to GND if reachable by direct trace; float otherwise |
+| Module | TPSM33620S5QRDNRQ1 | 3-36V in (40V absolute max), 2A, AEC-Q100, inductor and boot capacitor built in |
+| Quantity | 5 per board, 10 per panel | |
+| Vout | 5.42V | 1V × (1 + 44.2k/10k) |
+| Rfbt / Rfbb | 44.2kΩ / 10kΩ, 1%, 0201 | In parallel 8.2kΩ, inside TI's 5-10kΩ range for adjustable mode |
+| Cff | 10pF C0G 0201 | TI's recommended value |
+| Cin | 10µF/50V X7S 1210 + 100nF/50V 0402 | TI minimum is 4.7µF + 100nF |
+| Cout | 2× 22µF/16V X7R 1210 + 100nF 0402 | TI recommends 2× 22µF |
+| Cvcc | 1µF/25V X7R 0603 | TI's recommended value |
+| Switching frequency | 2.2MHz, fixed | Spread spectrum built in |
+| MODE/SYNC | GND | Auto mode: reduces frequency at light load |
+| EN | Tied to VIN | Always on |
+| PGOOD | GND | Unused, allowed by TI |
  
-**FB divider rationale:** VREF = 0.8V. Scaled down 10× from WEBENCH's 100kΩ/16.9kΩ to 10kΩ/1.69kΩ, then further to 1kΩ/174Ω for single-layer PCB noise immunity. Maintains exact WEBENCH ratio. Vout = 5.40V.
+- **S3 or S5:** either works. The suffix only sets the fixed voltage used without a divider (3.3V or 5V). The schematic value says S3, while the MPN and LCSC number are for the S5. If ordering the S3, use its own LCSC number.
+- **Why five modules:** the heat is spread along the board, each 5.4V rail is short, and there is no tall external inductor.
+- **Load margin:** the most heavily loaded module (PS3) needs 1.2-1.5A of its 2A rating.
+- **Load dump:** the TVS clamps at 30.6V, below the module's 36V operating limit.
  
-**Buck Converter Capacitors — Input:**
- 
-| Designator | Value | Voltage | Dielectric | Package | Qty | MPN | Purpose |
-|------------|-------|---------|------------|---------|-----|-------------|---------|
-| Cin | 22µF | 25V | X7R | 1210 | 2 | Samsung CL32B226KAJNNNE | Bulk input capacitance |
-| Cinx | 100nF | 50V | X7R | 0402 | 1 | Samsung CL05B104KB54PNC | HF bypass — suppress switching transients from escaping onto 12V rail; place as close as possible to VIN pin |
- 
-**Input cap note:** 25V is the maximum available voltage rating for 22µF MLCC in 1210 package (physical dielectric limitation). At 16V on 25V rated cap = 64% voltage stress with ~50% derating → ~11µF effective per cap → ~22µF total. Adequate — input ripple irrelevant to LED output due to buck regulation + BCR421 CCR double isolation.
- 
-**Buck Converter Capacitors — Output:**
- 
-| Designator | Value | Voltage | Dielectric | Package | Qty | MPN | Location |
-|------------|-------|---------|------------|---------|-----|-------------|----------|
-| Cout_local | 22µF | 25V | X7R | 1210 | 1 | Samsung CL32B226KAJNNNE | Adjacent to buck IC |
-| Cout_dist | 10µF | 25V | X7R | 0805 | 11 | Samsung CL21B106KAYQNNE* | One per LED circuit |
-| Cboot | 100nF | 50V | X7R | 0402 | 1 | Samsung CL05B104KB54PNC | Between BOOT and SW pins — same part as Cinx, confirmed via schematic net trace (SW–BOOT node), not the 16V Murata part previously specified |
- 
-*Samsung CL21B106KAYQNNE: Not in Samsung's active catalog but confirmed via Samsung's dynamic datasheet system. JLCPCB has 280,000 units in stock. Confirmed specs: 10µF, 25V, X7R, 0805.
- 
-**Output cap rationale:** At 5.4V on 25V rated cap = 22% voltage stress → ~5-10% derating → ~20µF effective locally + ~99µF effective distributed = ~119µF total. Well above minimum required ~14µF at 200kHz. Distributed caps placed at each LED circuit reduce IR drop sensitivity across 280mm board length.
- 
-**Samsung CL32B226KAJNNNE note:** NNN variant confirmed identical specs to F (power application) variant — only difference is position 9 product classification code. NNN is the only variant in stock at JLCPCB.
- 
-**Buck Circuit Layout Guidelines:**
- 
-- **Available zone:** ≤15mm (width) × 30mm (height)
-- **Inductor width:** 6.6mm — 0.7mm closer to adjacent LED circuits vs original 8mm constraint; acceptable given shielded inductor + linear BCR421 regulators are insensitive to small induced voltages
-- **Vertical stack order (top to bottom, connector at bottom):**
-  1. FB resistors (Rfbt, Rfbb)
-  2. Cout_local (22µF 1210)
-  3. Cboot (0402) | Inductor (6.6×6.4mm) — side by side
-  4. Buck IC (WSON-12) | PGOOD connection — side by side
-  5. Cinx (0402) | Rt (0402) — side by side
-  6. Cin (2× 22µF 1210)
-- **FB trace routing:** Route down the LED-circuit side of the stack (maximum distance from inductor switching node). Flank with dedicated Vcc/GND guard traces (~0.15mm). Maximum air-gap to inductor on the other side.
-**Buck Thermal Analysis:**
- 
-LMR51460F-Q1 at 70°C ambient (WEBENCH, conservative):
-- IC Pd = 1.648W (at 241kHz — actual at 200kHz will be slightly less)
-- RθJA on aluminum PCB estimated 18-22°C/W
-- Tj ≈ 70 + (1.648 × 22) = **106°C** — 44°C margin to 150°C limit ✅
-- Target copper pour: ~0.5 in² around buck IC
 ### LED Circuit Architecture (DRL)
  
 Per-channel topology, signal inversion logic, and the BCR421UFDQ REXT formula are documented once in [Shared Circuit Building Blocks](#bcr421ufdq--csd25501f3-constant-current-channel-topology) — this section covers only DRL-specific values.
  
-**Current Setting (BCR421UFDQ Rext), using $R_{INT}$=95Ω, $V_{DROP}$=0.95V typ:**
+**Current Setting (BCR421UFDQ Rext):**
  
-| Channel | Target | Rext | Actual Current | BCR421 Pd worst case |
-|---------|--------|------|---------------|---------------------|
-| White | 247.5mA | 4.02Ω | 247.5mA | (5.4-2.8)×247.5mA = 644mW |
-| Red | 83.0mA | 13.0Ω | 83.0mA | (5.4-2.0)×83mA = 282mW |
-| Green | 83.0mA | 13.0Ω | 83.0mA | (5.4-2.8)×83mA = 216mW |
-| Blue | 83.0mA | 13.0Ω | 83.0mA | (5.4-2.8)×83mA = 216mW |
+| Channel | Rext | Formula (R_INT = 95Ω, 0.95V) | Expected from datasheet curve | BCR421 Pd at minimum Vf (curve / formula) |
+|---------|------|------|------|------|
+| White | 4.02Ω | 247.5mA | ~175mA | 0.46W / 0.65W |
+| Red | 13.0Ω | 83mA | ~70mA | 0.24W / 0.28W |
+| Green | 13.0Ω | 83mA | ~70mA | 0.18W / 0.22W |
+| Blue | 13.0Ω | 83mA | ~70mA | 0.18W / 0.22W |
  
-All within BCR421UFDQ 1.7W package rating ✅. BCR421 NTC characteristic naturally reduces current as temperature rises — accepted graceful derating behavior. White channel at Vf=2.8V worst case is the thermal concern.
+Pd here includes the power in Rext. The curve values were read by eye from the BCR420UFD/BCR421UFD datasheet (DS38588), whose Rext curve is drawn for the BCR420U; both parts share the same 150mA figure at 5.1Ω. Measure the real current on a prototype. White would need a lower Rext to reach 250mA, but the [thermal budget](#thermal-budget-drl) does not support that at 70°C anyway.
  
-**Use 1% tolerance resistors.**
+All values are within the BCR421UFDQ's 1.3-1.7W package ratings, which are for FR4 at 25°C. **Use 1% tolerance resistors.** The fitted Rext parts are under-rated for power; see the thermal budget.
  
-**RGB channel rationale:** 11×3×83mA = 2.739A ≈ white total 2.723A — equal loading on both halves of the 5.4V power budget, balanced thermal distribution across board.
+**RGB channel rationale:** white and the three colours together were chosen to draw about equal current. By the datasheet curve, the colours draw slightly more (210mA against 175mA per LED).
  
 **Per-Package BOM (×11 total packages):**
  
@@ -331,13 +342,12 @@ All within BCR421UFDQ 1.7W package rating ✅. BCR421 NTC characteristic natural
 | LED Controller | WS2814B | 1 |
 | CCR | BCR421UFDQ-7 | 4 |
 | PFET | CSD25501F3 | 4 |
-| Rext White (schematic labeled 4Ω; calculated target 4.02Ω) 1% | **TBD** — no MPN assigned in schematic | 1 |
-| Rext RGB 13.0Ω 1% | **TBD** — no MPN assigned in schematic | 3 |
-| Internal regulator series resistor (R5, WS2814B VDD pin) | **TBD** — no MPN assigned in schematic; value 100Ω | 1 |
-| Decoupling cap (C1, WS2814B internal regulator node to GND) | **TBD** — no value or MPN assigned in schematic (0402 footprint only) | 1 |
-| Cout distributed 10µF/25V X7R 0805 | Samsung CL21B106KAYQNNE | 1 |
- 
-**Newly identified from schematic (not previously in this document):** each LED circuit includes an R5 (100Ω)/C1 network on the WS2814B VDD pin — R5 is a series resistor limiting voltage/current into the WS2814B's internal voltage regulator, with C1 as a decoupling cap on the regulator node. R5's value (100Ω) is set in the schematic but has no manufacturer/part number assigned; C1 has neither a value nor a part number assigned (still shows the KiCad library placeholder). Both need to be resolved before layout/ordering.
+| Rext White 4.02Ω 1% 0402 | RMCF0402FT4R02 — **under-rated, replace** | 1 |
+| Rext RGB 13.0Ω 1% 0402 | AC0402FR-0713RL — marginal | 3 |
+| BCR421 EN series resistor 100Ω 0402 | AC0402FR-07100RL | 4 |
+| WS2814B VDD series resistor 100Ω 0402 | AC0402FR-07100RL | 1 |
+| WS2814B VDD capacitor 100nF/50V 0402 | GCM155R71H104KE02D | 1 |
+| Rail capacitor 1µF/25V X7R 0603 | GCM188R71E105KA64D | 1 |
  
 **Board Totals (11 packages):**
  
@@ -347,11 +357,11 @@ All within BCR421UFDQ 1.7W package rating ✅. BCR421 NTC characteristic natural
 | WS2814B | 11 |
 | BCR421UFDQ | 44 |
 | CSD25501F3 | 44 |
-| Rext 4.02Ω (schematic labeled 4Ω) | 11 |
+| Rext 4.02Ω | 11 |
 | Rext 13.0Ω | 33 |
-| WS2814B internal regulator series resistor (R5, 100Ω) | 11 |
-| WS2814B internal regulator decoupling cap (C1, value TBD) | 11 |
-| Cout distributed 10µF/25V 0805 | 11 |
+| 100Ω (BCR421 EN and WS2814B VDD) | 55 |
+| 100nF (WS2814B VDD) | 11 |
+| 1µF (LED rail) | 11 |
  
 ### Protection Components (DRL)
  
@@ -362,7 +372,7 @@ All within BCR421UFDQ 1.7W package rating ✅. BCR421 NTC characteristic natural
 | ESD (data line) | SZESD7241N2T5G | onsemi | WS2814B data input ESD protection | AEC-Q101, VRWM=24V, CJ=1.0pF max |
  
 **TVS Selection Notes:**
-- Clamp voltage 30.6V provides 5.4V margin below LMR51460F-Q1 absolute max VIN = 36V ✅
+- Clamp voltage 30.6V is 5.4V below the TPSM33620-Q1 operating limit (36V) and 9.4V below its absolute maximum (40V) ✅
 - 185°C Tj max — highest available in this class ✅
 - Available via DigiKey marketplace order through JLCPCB ✅
 - AEC-Q101 /I suffix confirmed ✅
@@ -379,14 +389,16 @@ D1 is placed upstream of D2 (connector → D1 → node → D2 shunt to GND). Thi
   - Not yet done: rigorous I²t energy comparison (rather than peak-current-vs-peak-current) — datasheet doesn't give AS4PJHM3 a surge curve at exactly 1ms, so this is a reasonable-margin check, not a fully rigorous one.
 ### Interface Connector (DRL)
  
-DRL board uses a **DuraClik 2.00mm 1×04** header. The data pin (pin 5) has no mating socket in the OEM harness connector.
+The DRL board uses a **JST PA 2.0mm 1×04** surface-mount header (BM04B-PASS), CN101 on the right board and CN201 on the left. It replaces the DuraClik header of the earlier design, **and the pin order is different**. The OEM harness has no data conductor.
  
 | Pin | Signal | Notes |
 |-----|--------|-------|
-| 1 | DATA | WS2814B data signal from WLED/ESP32-S3 |
-| 2 | GND | Data signal GND |
-| 3 | GND | Power Return Path |
-| 4 | $\text{+V}_{BAT}$ | 12-16V, 3A, tapped from CLL pin on driver board |
+| 1 | GND | |
+| 2 | $\text{+V}_{BAT}$ | From the CLL pin on the driver board |
+| 3 | DATA | WS2814B data from WLED/ESP32-S3 |
+| 4 | GND | |
+ 
+Build the harness from this table, not from an older copy of this document. The data line passes through a 0Ω 0805 link (R101/R201).
  
 ### PCB Specification (DRL)
  
@@ -394,6 +406,8 @@ DRL board uses a **DuraClik 2.00mm 1×04** header. The data pin (pin 5) has no m
 |-----------|-------|
 | Layers | 1 (single-layer aluminum PCB) |
 | Substrate | Aluminum 1060, 1.6mm |
+| Size | About 300mm × 35mm, tapered; about 87cm² per side |
+| Panel | One right and one left board, 312.7mm × 85.8mm including rails |
 | Copper weight | 1oz |
 | Dielectric thermal conductivity | 1 W/mK |
 | Dielectric thickness | 0.11-0.15mm |
@@ -405,30 +419,24 @@ DRL board uses a **DuraClik 2.00mm 1×04** header. The data pin (pin 5) has no m
  
 | Decision | Choice | Rationale |
 |----------|--------|-----------|
-| LED current — White | 247.5mA (4.02Ω Rext) | Below 250mA rated; thermal headroom; matches RGB total for balanced buck loading |
-| LED current — RGB | 83.0mA (13.0Ω Rext) | Equal loading to white — 2.739A vs 2.723A |
-| Supply voltage | 5.4V (Rfbt=1kΩ, Rfbb=174Ω) | BCR421 worst case: 5.4-3.6=1.8V headroom >> 1.4V min; lower than 5.5V reduces BCR421 dissipation |
-| FB divider impedance | 1kΩ/174Ω | Low impedance for single-layer PCB noise immunity per LMR51460 datasheet guidance |
-| Buck IC | LMR51460F-Q1 | 150°C Tj — adequate at 70°C ambient (Tj≈106°C); TPSM843620E failed thermal at same conditions |
-| Buck frequency | 200kHz (Rt=71.5kΩ) | Minimum frequency = minimum switching losses = maximum thermal margin; ~95% efficiency |
-| Inductor | Wurth 744393465120 (12µH) | Fits 8.64mm clearance (6.1mm tall); AEC-Q200; -55°C to +150°C; 27.3% ripple within 30% target |
-| Cff | Omitted | Not discussed in LMR51460 datasheet; absent from WEBENCH; zero benefit at Rfbt=1kΩ |
-| PGOOD | GND or float | Explicitly permitted by datasheet; no pullup; prevents floating pin antenna effect if GND reachable |
-| Output cap — local | 1× 22µF/25V X7R 1210 | Single cap sufficient with distributed caps at point of load |
-| Output cap — distributed | 11× 10µF/25V X7R 0805 | Point-of-load bulk; reduces IR drop across 280mm board |
-| Input caps | 2× 22µF/25V X7R 1210 | 25V max available for 22µF 1210 MLCC; input ripple irrelevant to LED output |
-| Bulk cap part | Samsung CL32B226KAJNNNE | Single part for Cin and Cout_local; NNN variant = identical specs to F (power) variant |
+| LED current — White | 4.02Ω Rext | Formula gives 247.5mA; about 175mA expected from the datasheet curve |
+| LED current — RGB | 13.0Ω Rext | Formula gives 83mA; about 70mA expected from the datasheet curve |
+| Supply voltage | 5.42V (44.2kΩ/10kΩ) | Worst case 5.4-3.6 = 1.8V across the BCR421, above its 1.4V minimum; lower than 5.5V reduces BCR421 heat |
+| Buck converter | 5× TPSM33620-Q1 | Replaced the single LMR51460F-Q1: spreads heat, keeps 5.4V runs short, no tall inductor, built-in spread spectrum |
+| Input capacitors | 10µF/50V + 100nF/50V per converter | 50V parts cover the 30.6V clamp; the earlier 25V parts did not |
+| Output capacitors | 2× 22µF/16V + 100nF per converter, 1µF per LED | Follows TI's recommendation |
+| PGOOD | GND | Unused, allowed by TI |
+| Brightness limit | Required, value to be set by test | See [Thermal Budget (DRL)](#thermal-budget-drl) |
 | 1.3kΩ R+/R- resistor | Omitted | Deliberately disables MAX16833C via PWMDIM pull-down |
 | Power tap | CLL relay pin (8-pin connector pin 1) — **corrected from DRL pin (pin 2)** | DRL confirmed by direct measurement to be a low-current control/enable signal (0.18V when active), not a power conductor; CLL confirmed clean battery-range voltage (12.08V/14.1V) regardless of DRL state. CC→CV incompatibility still prevents LED+ tap |
 | PCB type | Single-layer aluminum | Thermal management; no height for tall components |
-| Per-LED bypass caps | Omitted | BCR421 is linear — no switching noise; OEM caps were for boost converter switching |
-| TVS | Vishay T15B22AHM3/I | AEC-Q101, 185°C Tj, 30.6V clamp (5.4V below LMR51460 36V max), marketplace via JLCPCB |
+| TVS | Vishay T15B22AHM3/I | AEC-Q101, 185°C Tj, 30.6V clamp (5.4V below the TPSM33620-Q1 36V operating limit), marketplace via JLCPCB |
 | Reverse polarity | AS4PJHM3_A/H | AEC-Q101, same package/specs as OEM — proven in this application; corrected from initial "S4PJHM3_B" read off OEM part marking |
 | ESD data line | SZESD7241N2T5G | AEC-Q101, 1.0pF max — minimal data signal impact |
  
 ### Complete BOM (DRL)
  
-*Regenerated from `GR86_DRL.kicad_sch`, `5V5_Buck_Supply.kicad_sch`, and `WS2814_RGBW_LED.kicad_sch` (net-level trace, not just symbol Value fields) — July 2026. LCSC codes included where present in the schematic component fields.*
+*Regenerated from the KiCad schematic, 25 December 2026. Quantities are per board; double them for a panel.*
  
 **Protection & Power Input:**
  
@@ -437,48 +445,41 @@ DRL board uses a **DuraClik 2.00mm 1×04** header. The data pin (pin 5) has no m
 | Reverse polarity rectifier | AS4PJHM3_A/H | Vishay | C6125239 | 1 |
 | TVS diode | T15B22AHM3/I | Vishay | C20038291 | 1 |
 | ESD protection (data) | SZESD7241N2T5G | onsemi | C604770 | 1 |
+| Data link 0Ω 0805 | AC0805FR-070RL | YAGEO | C174076 | 1 |
  
-**Buck Converter:**
+**Buck Converters (×5):**
  
 | Component | MPN | Manufacturer | LCSC | Qty |
 |-----------|------------|--------------|------|-----|
-| Buck IC | LMR51460FSQDRRRQ1 | Texas Instruments | C48573057 | 1 |
-| Inductor | 744393465120 | Wurth Elektronik | C49303300 | 1 |
-| Rfbt 1kΩ 1% 0402 | AC0402FR-071KL | YAGEO | C144789 | 1 |
-| Rfbb 174Ω 1% 0402 | AC0402FR-07174RL | YAGEO | C226815 | 1 |
-| Rt 71.5kΩ 1% 0402 | CR0402F71K5Q10Z | Ever Ohms Tech | C2835750 | 1 |
-| Cboot 100nF/50V X7R 0402 | CL05B104KB54PNC | Samsung | C307331 | 1 |
-| Cin 22µF/25V X7R 1210 | CL32B226KAJNNNE | Samsung | C309062 | 2 |
-| Cinx 100nF/50V X7R 0402 | CL05B104KB54PNC | Samsung | C307331 | 1 |
-| Cout_local 22µF/25V X7R 1210 | CL32B226KAJNNNE | Samsung | C309062 | 1 |
+| Buck module | TPSM33620S5QRDNRQ1 | Texas Instruments | C51956999 | 5 |
+| Rfbt 44.2kΩ 1% 0201 | AC0201FR-0744K2L | YAGEO | C226551 | 5 |
+| Rfbb 10kΩ 1% 0201 | AC0201FR-0710KL | YAGEO | C144833 | 5 |
+| Cff 10pF/50V C0G 0201 | GCM0335C1H100FA16D | Murata | C3847895 | 5 |
+| Cin 10µF/50V X7S 1210 | GCM32EC71H106KA03L | Murata | C126612 | 5 |
+| Cout 22µF/16V X7R 1210 | GCM32ER71C226KE19L | Murata | C126614 | 10 |
+| Cvcc 1µF/25V X7R 0603 | GCM188R71E105KA64D | Murata | C85862 | 5 |
+| Bypass 100nF/50V X7R 0402 (input and output) | GCM155R71H104KE02D | Murata | C85858 | 10 |
  
-**Corrections vs. prior BOM:** Rfbt, Rfbb, Rt, and Cinx were previously listed as TBD — all four are populated components in the schematic. Cboot was previously specified as a Murata GRM155R71C104KA88D (16V); the schematic shows the same Samsung CL05B104KB54PNC (50V) part used for both Cboot and Cinx. Cin/Cout_local part number typo corrected (CL32B226KAJNNN**N**E → CL32B226KAJNNNE, one fewer "N").
+**LED Circuits (×11):**
  
-**LED Circuits (×11 packages):**
- 
-| Component | MPN | Manufacturer | LCSC | Qty (total) |
-|-----------|------------|--------------|------|-------------|
+| Component | MPN | Manufacturer | LCSC | Qty |
+|-----------|------------|--------------|------|-----|
 | RGBW LED | QLSP06RGBXWAJ | Quelighting | C17645191 | 11 |
 | LED controller | WS2814B | Worldsemi | C22371542 | 11 |
 | CCR | BCR421UFDQ-7 | Diodes Incorporated | C2678624 | 44 |
 | PFET | CSD25501F3 | Texas Instruments | C2872196 | 44 |
-| Rext White (target 4.02Ω, 1%, 0402) | **TBD** — no MPN in schematic | — | — | 11 |
-| Rext RGB (13.0Ω, 1%, 0402) | **TBD** — no MPN in schematic | — | — | 33 |
-| WS2814B internal regulator series resistor (100Ω, 0402) | **TBD** — no MPN in schematic | — | — | 11 |
-| WS2814B internal regulator decoupling cap (0402) | **TBD** — no value or MPN in schematic | — | — | 11 |
-| Cout_dist 10µF/25V X7R 0805 | CL21B106KAYQNNE | Samsung | C3039694 | 11 |
- 
-**Corrections vs. prior BOM:** Cout_dist part number typo corrected (CL21B106KAYQNN → CL21B106KAYQNNE, trailing "E" restored). Two previously-undocumented components identified per LED circuit: a 100Ω series resistor limiting voltage/current into the WS2814B's internal voltage regulator, and a decoupling capacitor on that regulator node — both still need parts selected.
+| Rext White 4.02Ω 1% 0402 — **under-rated, replace** | RMCF0402FT4R02 | Stackpole | C2479519 | 11 |
+| Rext RGB 13Ω 1% 0402 — marginal | AC0402FR-0713RL | YAGEO | C226780 | 33 |
+| 100Ω 1% 0402 | AC0402FR-07100RL | YAGEO | C144808 | 55 |
+| 100nF/50V X7R 0402 | GCM155R71H104KE02D | Murata | C85858 | 11 |
+| 1µF/25V X7R 0603 | GCM188R71E105KA64D | Murata | C85862 | 11 |
  
 **Interface:**
  
 | Component | MPN | Manufacturer | LCSC | Qty |
 |-----------|------------|--------------|------|-----|
-| Board connector header, 1×04 | 560020-0420 | Molex (DuraClik 2.00mm) | C277592 | 1 |
-| Mating receptacle housing, 1×04 | 502351-0400 | Molex (DuraClik 2.00mm) | — | 1 |
-| Crimp contact (tin, 22–26AWG) | 560085-0101 | Molex (DuraClik 2.00mm) | — | 4 |
- 
-**Corrections vs. prior BOM:** "1×05" typo corrected to 1×04 (4-circuit header, matching the DRL/GND/GND/+VBAT pinout in [Interface Connector (DRL)](#interface-connector-drl)). Actual header, receptacle, and contact part numbers now included — the header itself is CN1 in the schematic; receptacle and contact are the harness-side mating parts (not schematic symbols, carried over from prior sourcing notes).
+| Board header, 1×04 | BM04B-PASS (JST PA 2.0mm); no MPN or LCSC number in the schematic yet | JST | — | 1 |
+| Mating housing and contacts | **TBD** — JST PA series | JST | — | 1 + 4 |
  
 ---
  
@@ -590,19 +591,19 @@ Note: LED package figures use typical Vf (per-package self-heating, independent 
 - **DRL board on/off:** Board powered from CLL relay. Confirmed by observation that CLL remains active with headlights off, consistent with correct DRL behavior (board should be powered whenever DRL is meant to operate, independent of headlight state). WLED sends data regardless; board simply doesn't respond when unpowered.
 - **DemonEye board on/off:** Intended to be powered by default and cut by a CLL-derived "headlights on" signal — **see [Merge Notes / Open Questions](#merge-notes--open-questions)**, since CLL is now understood to be the same net used as the DRL board's primary power supply, not a separately-distinguishable headlight-specific signal.
 - **PWM frequency:** WS2814x OUTx at 2kHz — above flicker threshold, within BCR421 25kHz EN pin limit
-- **Flicker:** Not a concern on DRL — 200kHz buck + 2kHz WS2814B PWM + BCR421 linear regulation = triple isolation from input ripple to LED current. DemonEye's equivalent isolation chain (LDO or buck front end, still TBD) not yet analyzed.
+- **Flicker:** Not a concern on DRL — 2.2MHz buck (lower at light load) + 2kHz WS2814B PWM + BCR421 linear regulation = triple isolation from input ripple to LED current. DemonEye's equivalent isolation chain (LDO or buck front end, still TBD) not yet analyzed.
 ---
  
 ## Open Items / Pending (Both Boards)
  
 | Item | Board | Status | Notes |
 |------|-------|--------|-------|
-| PCB layout | DRL | **Pending** | Full layout within constraints; confirm all components fit |
-| Prototype thermal validation | DRL | **Post-build** | Measure actual Tj on LMR51460F-Q1 and BCR421 under load |
-| Rext White part selection | DRL | **Pending** | Schematic (R4, ×11) has no manufacturer/MPN assigned; target 4.02Ω 1% 0402, schematic symbol currently labeled "4Ω" |
-| Rext RGB part selection | DRL | **Pending** | Schematic (R1–R3, ×33) has no manufacturer/MPN assigned; target 13.0Ω 1% 0402 |
-| WS2814B internal regulator series resistor (R5, ×11) | DRL | **Pending** | Value set at 100Ω in schematic; no manufacturer/MPN assigned |
-| WS2814B internal regulator decoupling cap (C1, ×11) | DRL | **Pending** | Neither value nor manufacturer/MPN assigned in schematic — still shows library default; needs a value chosen |
+| Rext power rating | DRL | **Must fix before ordering** | White 4.02Ω 0402 dissipates 113-225mW against a 62.5mW rating; the 13Ω parts are marginal. See [Thermal Budget (DRL)](#thermal-budget-drl) |
+| Brightness limit | DRL | **Must settle before use** | About 25% white-only or 11% all-channel at 70°C by estimate. Set the WLED limit so that it survives a reset; consider a temperature sensor on the board |
+| Prototype thermal validation | DRL | **Post-build** | Start at low brightness. Measure board, LED and converter temperature in the closed headlamp, and the real enclosure temperature |
+| LED current | DRL | **Post-build** | Measure white and colour channel current; expected about 175mA and 70mA |
+| LED part variant | Both | **Pending** | The "-274" datasheet (300mA, 3600mW) and the one LCSC lists for C17645191 (no suffix, 400mA, 5000mW) may be different variants. This document uses the lower "-274" ratings, which are safe for either |
+| Connector parts | DRL | **Pending** | Header has no MPN or LCSC number in the schematic; choose the mating housing, contacts and wire size, and check the 3A rating |
 | Confirm CLL vs. DRL activation behavior | DRL | **Resolved** | Confirmed by observation: board and LEDs remained powered with headlights off, meaning CLL is active independent of headlight beam state — consistent with correct DRL function. |
 | Confirm DRL pin's actual downstream function | DRL | **Pending** | Working theory: DRL pin drives a transistor gate/base selecting between a low-current default state (~11.6mA measured) and full brightness (~250mA measured) on the MAX16833C's current reference — not confirmed by tracing the actual circuit (runs under a metal shield). Not required for the corrected power-tap plan, but worth resolving for full documentation accuracy. |
 | Confirm OEM current measurements against possible internal PWM dimming | DRL | **Pending** | ~11.6mA and ~250mA readings were taken on a DC multimeter (average-reading). If the MAX16833C PWM-dims the LED string internally, these won't distinguish that from genuine continuous current — recommend scope verification across the shunt if precision matters for future comparisons. |
@@ -626,9 +627,11 @@ Two things surfaced while combining these documents that weren't fully resolved 
 | Document | Location |
 |----------|----------|
 | BCR421UFDQ datasheet (DS39535 Rev 4-2) | Project |
-| QLSP06RGBXWAJ-274 datasheet (V1.0) | Project |
+| QLSP06RGBXWAJ-274 datasheet (V1.0) | https://www.quelighting.com/proimage/control_page/qlsp06rgbxwaj-274_v1.0.pdf |
 | CSD25501F3 datasheet (SLPS692C) | Project |
-| LMR51460F-Q1 datasheet | Project |
+| TPSM33620-Q1 datasheet (SNVSCS7E) | https://www.ti.com/lit/ds/symlink/tpsm33620-q1.pdf |
+| BCR420UFD/BCR421UFD datasheet (DS38588), source of the Rext curve | https://www.diodes.com/assets/Datasheets/BCR420UFD-BCR421UFD.pdf |
+| QLSP06RGBXWAJ datasheet (V1.0, no suffix) | LCSC C17645191 |
 | WS2814B datasheet (V1.4) | Project |
 | WS2814F datasheet | Project |
 | TLV767-Q1 datasheet | https://www.ti.com/lit/ds/symlink/tlv767-q1.pdf |
@@ -638,6 +641,4 @@ Two things surfaced while combining these documents that weren't fully resolved 
 | S4PM/S4PJ datasheet | Project |
 | SZESD7241 datasheet | Project |
 | D15V0H1U2LP datasheet (DemonEye TVS candidate, evaluated and not yet finalized) | Project |
-| Wurth 744393465120 datasheet | https://www.we-online.com/components/products/datasheet/744393465120.pdf |
 | MAX16833C datasheet | https://www.analog.com/media/en/technical-documentation/data-sheets/MAX16833-MAX16833G.pdf |
-| WEBENCH Design Report — LMR51460 12V-16V to 5.50V @ 6A | TI WEBENCH, July 2026 |
