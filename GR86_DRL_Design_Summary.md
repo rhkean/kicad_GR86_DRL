@@ -1,5 +1,5 @@
 # GR86 Lighting Boards — Combined Design Summary
-*DRL sections updated 25 December 2026 to match the July 2026 schematic and board (five TPSM33620-Q1 converters per board), with a new board-level thermal budget. DemonEye sections unchanged since July 2026 — merged from separate DRL and DemonEye design documents. Vehicle context, OEM reverse-engineering, and shared circuit topology consolidated into one location; board-specific sections reference back to it rather than duplicating. Two open architectural questions surfaced during the merge are flagged inline — see [Merge Notes / Open Questions](#merge-notes--open-questions) at the end.*
+*DRL sections updated 26 December 2026 with larger, lower-value Rext resistors and the WS2814B output remap. Updated 25 December 2026 to match the July 2026 schematic and board (five TPSM33620-Q1 converters per board), with a new board-level thermal budget. DemonEye sections unchanged since July 2026 — merged from separate DRL and DemonEye design documents. Vehicle context, OEM reverse-engineering, and shared circuit topology consolidated into one location; board-specific sections reference back to it rather than duplicating. Two open architectural questions surfaced during the merge are flagged inline — see [Merge Notes / Open Questions](#merge-notes--open-questions) at the end.*
  
 ---
  
@@ -219,16 +219,16 @@ Where $R_{INT}$ = 95Ω typ, $V_{DROP}$ = 0.95V typ (datasheet spec, 10mA test co
  
 | | Curve | Formula |
 |---|---|---|
-| White, per LED | ~175mA | 247.5mA |
-| Red / green / blue, per LED, each | ~70mA | 83mA |
+| White, per LED | ~190mA | 298mA |
+| Red / green / blue, per LED, each | ~85mA | 105mA |
 | WS2814B + BCR421 enable current, per LED | ~15mA | ~15mA |
-| Two-LED converter, all channels | 0.80A | 1.02A |
-| Three-LED converter (PS3), all channels | 1.20A | 1.53A |
-| **Board total at 5.4V, all channels** | **4.4A** | **5.6A** |
-| Board total at 5.4V, white only | 2.0A | 2.8A |
-| 12V input current, all channels (14.1V / 12.08V) | 2.0A / 2.3A | 2.5A / 3.0A |
+| Two-LED converter, all channels | 0.92A | 1.26A |
+| Three-LED converter (PS3), all channels | 1.38A | 1.88A |
+| **Board total at 5.4V, all channels** | **5.1A** | **6.9A** |
+| Board total at 5.4V, white only | 2.2A | 3.4A |
+| 12V input current, all channels (14.1V / 12.08V) | 2.2A / 2.6A | 3.1A / 3.6A |
  
-**Wire sizing:** 18AWG was specified for the original connector. The JST PA contacts now used take smaller wire and are rated about 3A, so confirm both against the contact datasheet. **Fuse:** 5A protects 18AWG; recheck it if the wire gets smaller.
+**Wire sizing:** 18AWG was specified for the original connector. The JST PA contacts now used take smaller wire and are rated about 3A, so confirm both against the contact datasheet. The formula upper bound (3.1-3.6A with every channel at 100%) is above that rating, so the brightness limit protects the connector as well as the LEDs. **Fuse:** 5A protects 18AWG; recheck it if the wire gets smaller.
  
 ### Thermal Budget (DRL)
  
@@ -240,21 +240,21 @@ Where $R_{INT}$ = 95Ω typ, $V_{DROP}$ = 0.95V typ (datasheet spec, 10mA test co
  
 | Source | White only (curve) | All channels (curve) | All channels (formula) |
 |---|---|---|---|
-| LEDs (electrical, typ Vf) | 6.2W | 12.8W | 16.6W |
-| BCR421s, Rext and logic | 4.7W | 11.0W | 13.9W |
-| Buck converters (5) | 0.9W | 2.1W | 2.9W |
-| Input rectifier (~0.8V) | 0.7W | 1.6W | 2.0W |
-| **Total input** | **12.5W** | **27.5W** | **35.3W** |
-| **Heat left in the board** (20% of LED power leaves as light) | **11.3W** | **25.0W** | **32.0W** |
+| LEDs (electrical, typ Vf) | 6.7W | 14.7W | 20.4W |
+| BCR421s, Rext and logic | 5.1W | 12.6W | 16.9W |
+| Buck converters (5) | 1.0W | 2.4W | 3.7W |
+| Input rectifier (~0.8V) | 0.8W | 1.8W | 2.5W |
+| **Total input** | **13.6W** | **31.5W** | **43.5W** |
+| **Heat left in the board** (20% of LED power leaves as light) | **12.2W** | **28.5W** | **39.4W** |
  
 **Heat the board can shed.** Board area is about 87cm² per side. With no conductive path out, both faces cool only by still air and radiation, assumed at 11W/m²K (range 8-15). That gives about 5.2°C/W board to air (3.8-7.2).
  
 | | White only (curve) | All channels (curve) | All channels (formula) |
 |---|---|---|---|
-| Estimated rise at 100% PWM | 59°C (43-81) | 131°C (96-180) | 168°C (123-231) |
-| Highest duty for 85°C board, 70°C air | **25%** (18-35) | **11%** (8-16) | 9% (6-12) |
-| Highest duty for 85°C board, 50°C air | 59% (43-81) | 27% (19-36) | 21% (15-28) |
-| Highest duty for 85°C board, 25°C air | about 100% (74-100) | 46% (33-62) | 36% (26-49) |
+| Estimated rise at 100% PWM | 64°C (46-88) | 148°C (108-205) | 205°C (150-283) |
+| Highest duty for 85°C board, 70°C air | **24%** (17-32) | **10%** (7-14) | 7% (5-10) |
+| Highest duty for 85°C board, 50°C air | 55% (40-75) | 24% (17-32) | 17% (12-23) |
+| Highest duty for 85°C board, 25°C air | 94% (68-100) | 40% (29-55) | 29% (21-40) |
  
 In heat terms, the board can shed about 3W at 70°C, 7W at 50°C and 11W at 25°C. The large rises show that those settings are not usable; they are not predictions, because the parts would shut down or fail first.
  
@@ -263,33 +263,33 @@ In heat terms, the board can shed about 3W at 70°C, 7W at 50°C and 11W at 25°
 - A conductive path to metal, or a larger finned area, would raise the limit more than any component change.
 - Lowering the 5.4V rail would help. The BCR421s and Rext turn about 40% of the rail power into heat, but green, blue and white can need up to 3.6V + 1.4V = 5.0V, so there is little room.
 - The 70°C enclosure figure matters a great deal. Measure it with the board fitted.
-- **Mounting:** the board lies flat with the LEDs facing up into a light bar that turns the output 90°, inside a fully enclosed plastic housing. The back faces down, which traps warm air, so plan on the low end of the ranges above (about 18% white at 70°C). Assume no fan.
+- **Mounting:** the board lies flat with the LEDs facing up into a light bar that turns the output 90°, inside a fully enclosed plastic housing. The back faces down, which traps warm air, so plan on the low end of the ranges above (about 17% white at 70°C). Assume no fan.
 - The board outline matches the mounting area, so nothing can extend past its edge. Any heatsink must fit under the board, within the outline, where it helps only modestly. The depth available there is still to be measured.
  
 **Converter temperature.** TPSM33620-Q1, limit 150°C, shutdown 168°C typ:
  
 | | Two-LED | Three-LED (PS3) |
 |---|---|---|
-| Load, all channels (curve / formula) | 0.80A / 1.02A | 1.20A / 1.53A |
+| Load, all channels (curve / formula) | 0.92A / 1.26A | 1.38A / 1.88A |
 | Assumed efficiency | 92% | 91% / 90% |
-| Loss | 0.38W / 0.48W | 0.64W / 0.92W |
-| Rise above the board, at ~20°C/W | 8-10°C | 13-18°C |
-| **Junction with the board at 85°C** | **~95°C** | **~98-103°C** |
+| Loss | 0.43W / 0.59W | 0.74W / 1.1W |
+| Rise above the board, at ~20°C/W | 9-12°C | 15-23°C |
+| **Junction with the board at 85°C** | **~94-97°C** | **~100-108°C** |
  
 - 20°C/W is TI's junction-to-board figure (16.3°C/W) plus an allowance for the board's insulating layer.
 - TI plots full efficiency curves only for 3.3V output. The values above are estimates from TI's 93.2% peak at 12V in, 5V out.
-- With the board held to 85°C, the converters have more than 45°C of margin.
+- With the board held to 85°C, the converters have more than 40°C of margin.
  
-**BCR421 temperature.** White dissipates about 0.39W (0.46W at minimum Vf). At 35°C/W junction to lead, that is about 14-16°C above the board, so about 100°C with the board at 85°C.
+**BCR421 temperature.** White dissipates about 0.42W (0.49W at minimum Vf). At 35°C/W junction to lead, that is about 15-17°C above the board, so about 100°C with the board at 85°C.
  
-**Rext is overloaded and must change before ordering:**
+**Rext power.** The original parts were rated for only 62.5mW and were overloaded. They were replaced on 26 December 2026:
  
-| | Fitted part | Rating | Dissipation at 100% PWM (curve / 0.95V formula) |
+| | Part | Rating at 70°C | Dissipation at 100% PWM (curve / 0.95V formula) |
 |---|---|---|---|
-| White, 4.02Ω 0402 | RMCF0402FT4R02 | 62.5mW | **113mW / 225mW** |
-| Colours, 13Ω 0402 | AC0402FR-0713RL | 62.5mW | 49mW / 69mW |
+| White, 3.3Ω 0603 | CRCW06033R30FKEAHP | 330mW | 111mW / 273mW |
+| Colours, 10Ω 0402 | RCS040210R0FKED | 200mW | 59mW / 90mW |
  
-The white resistor is 1.8 to 3.6 times over its rating, before any derating for heat. A 0.5W part is the target for white. The colour resistors are marginal, so a 0.125W or larger part is the safe choice. Both need larger footprints than 0402 or a high-power part.
+Both parts are AEC-Q200. The ratings fall above 70°C, but the expected (curve) values keep a wide margin at an 85°C board temperature.
  
 ### Buck Converter Design
  
@@ -312,7 +312,7 @@ The white resistor is 1.8 to 3.6 times over its rating, before any derating for 
  
 - **S3 or S5:** either works. The suffix only sets the fixed voltage used without a divider (3.3V or 5V). The schematic value says S3, while the MPN and LCSC number are for the S5. If ordering the S3, use its own LCSC number.
 - **Why five modules:** the heat is spread along the board, each 5.4V rail is short, and there is no tall external inductor.
-- **Load margin:** the most heavily loaded module (PS3) needs 1.2-1.5A of its 2A rating.
+- **Load margin:** the most heavily loaded module (PS3) needs 1.4-1.9A of its 2A rating.
 - **Load dump:** the TVS clamps at 30.6V, below the module's 36V operating limit.
  
 ### LED Circuit Architecture (DRL)
@@ -323,16 +323,27 @@ Per-channel topology, signal inversion logic, and the BCR421UFDQ REXT formula ar
  
 | Channel | Rext | Formula (R_INT = 95Ω, 0.95V) | Expected from datasheet curve | BCR421 Pd at minimum Vf (curve / formula) |
 |---------|------|------|------|------|
-| White | 4.02Ω | 247.5mA | ~175mA | 0.46W / 0.65W |
-| Red | 13.0Ω | 83mA | ~70mA | 0.24W / 0.28W |
-| Green | 13.0Ω | 83mA | ~70mA | 0.18W / 0.22W |
-| Blue | 13.0Ω | 83mA | ~70mA | 0.18W / 0.22W |
+| White | 3.3Ω | 298mA | ~190mA | 0.49W / 0.77W |
+| Red | 10Ω | 105mA | ~85mA | 0.29W / 0.36W |
+| Green | 10Ω | 105mA | ~85mA | 0.22W / 0.27W |
+| Blue | 10Ω | 105mA | ~85mA | 0.22W / 0.27W |
  
-Pd here includes the power in Rext. The curve values were read by eye from the BCR420UFD/BCR421UFD datasheet (DS38588), whose Rext curve is drawn for the BCR420U; both parts share the same 150mA figure at 5.1Ω. Measure the real current on a prototype. White would need a lower Rext to reach 250mA, but the [thermal budget](#thermal-budget-drl) does not support that at 70°C anyway.
+Pd here includes the power in Rext. The curve values were read by eye from the BCR420UFD/BCR421UFD datasheet (DS38588), whose Rext curve is drawn for the BCR420U; both parts share the same 150mA figure at 5.1Ω. Measure the real current on a prototype. White uses 3.3Ω because it is close to the lowest value that keeps the formula upper bound under the LED's 300mA limit. The driver levels off in this range, so a lower value would add little light, and the [thermal budget](#thermal-budget-drl) limits brightness in a hot housing anyway.
  
-All values are within the BCR421UFDQ's 1.3-1.7W package ratings, which are for FR4 at 25°C. **Use 1% tolerance resistors.** The fitted Rext parts are under-rated for power; see the thermal budget.
+All values are within the BCR421UFDQ's 1.3-1.7W package ratings, which are for FR4 at 25°C. **Use 1% tolerance resistors.**
  
-**RGB channel rationale:** white and the three colours together were chosen to draw about equal current. By the datasheet curve, the colours draw slightly more (210mA against 175mA per LED).
+**Channel rationale:** white is set as high as practical because it has to meet daytime running light brightness rules. The colours use the same 10Ω part as DemonEye, so both boards run the colours at the same current.
+ 
+**WS2814B outputs are not wired to the colours they are named after.** This lets the DRL and DemonEye (WS2814F) take the same data. Verified on 26 December 2026 against both datasheets and both board files:
+ 
+| Data byte | DRL (WS2814B, takes R,G,B,W) | DemonEye (WS2814F, takes W,R,G,B) | LED colour |
+|---|---|---|---|
+| 1 | OUTR (pin 1) | OUTW (pin 8) | Red |
+| 2 | OUTG (pin 2) | OUTR (pin 1) | White |
+| 3 | OUTB (pin 3) | OUTG (pin 2) | Blue |
+| 4 | OUTW (pin 4) | OUTB (pin 3) | Green |
+ 
+In the schematic, the WS2814B uses the project symbol `GR86_DRL:WS2814B_DRL`, which has the four output pins in a different position so the wires stay straight. Pin names and numbers still match the real part.
  
 **Per-Package BOM (×11 total packages):**
  
@@ -342,8 +353,8 @@ All values are within the BCR421UFDQ's 1.3-1.7W package ratings, which are for F
 | LED Controller | WS2814B | 1 |
 | CCR | BCR421UFDQ-7 | 4 |
 | PFET | CSD25501F3 | 4 |
-| Rext White 4.02Ω 1% 0402 | RMCF0402FT4R02 — **under-rated, replace** | 1 |
-| Rext RGB 13.0Ω 1% 0402 | AC0402FR-0713RL — marginal | 3 |
+| Rext White 3.3Ω 1% 0603 | CRCW06033R30FKEAHP | 1 |
+| Rext RGB 10Ω 1% 0402 | RCS040210R0FKED | 3 |
 | BCR421 EN series resistor 100Ω 0402 | AC0402FR-07100RL | 4 |
 | WS2814B VDD series resistor 100Ω 0402 | AC0402FR-07100RL | 1 |
 | WS2814B VDD capacitor 100nF/50V 0402 | GCM155R71H104KE02D | 1 |
@@ -357,8 +368,8 @@ All values are within the BCR421UFDQ's 1.3-1.7W package ratings, which are for F
 | WS2814B | 11 |
 | BCR421UFDQ | 44 |
 | CSD25501F3 | 44 |
-| Rext 4.02Ω | 11 |
-| Rext 13.0Ω | 33 |
+| Rext 3.3Ω | 11 |
+| Rext 10Ω | 33 |
 | 100Ω (BCR421 EN and WS2814B VDD) | 55 |
 | 100nF (WS2814B VDD) | 11 |
 | 1µF (LED rail) | 11 |
@@ -419,8 +430,8 @@ Build the harness from this table, not from an older copy of this document. The 
  
 | Decision | Choice | Rationale |
 |----------|--------|-----------|
-| LED current — White | 4.02Ω Rext | Formula gives 247.5mA; about 175mA expected from the datasheet curve |
-| LED current — RGB | 13.0Ω Rext | Formula gives 83mA; about 70mA expected from the datasheet curve |
+| LED current — White | 3.3Ω Rext | As bright as practical. Formula gives 298mA, just under the LED's 300mA limit; about 190mA expected from the datasheet curve |
+| LED current — RGB | 10Ω Rext | Same part and current as DemonEye. Formula gives 105mA; about 85mA expected from the datasheet curve |
 | Supply voltage | 5.42V (44.2kΩ/10kΩ) | Worst case 5.4-3.6 = 1.8V across the BCR421, above its 1.4V minimum; lower than 5.5V reduces BCR421 heat |
 | Buck converter | 5× TPSM33620-Q1 | Replaced the single LMR51460F-Q1: spreads heat, keeps 5.4V runs short, no tall inductor, built-in spread spectrum |
 | Input capacitors | 10µF/50V + 100nF/50V per converter | 50V parts cover the 30.6V clamp; the earlier 25V parts did not |
@@ -436,7 +447,7 @@ Build the harness from this table, not from an older copy of this document. The 
  
 ### Complete BOM (DRL)
  
-*Regenerated from the KiCad schematic, 25 December 2026. Quantities are per board; double them for a panel.*
+*Regenerated from the KiCad schematic, 25 December 2026; Rext parts updated 26 December 2026. Quantities are per board; double them for a panel.*
  
 **Protection & Power Input:**
  
@@ -468,8 +479,8 @@ Build the harness from this table, not from an older copy of this document. The 
 | LED controller | WS2814B | Worldsemi | C22371542 | 11 |
 | CCR | BCR421UFDQ-7 | Diodes Incorporated | C2678624 | 44 |
 | PFET | CSD25501F3 | Texas Instruments | C2872196 | 44 |
-| Rext White 4.02Ω 1% 0402 — **under-rated, replace** | RMCF0402FT4R02 | Stackpole | C2479519 | 11 |
-| Rext RGB 13Ω 1% 0402 — marginal | AC0402FR-0713RL | YAGEO | C226780 | 33 |
+| Rext White 3.3Ω 1% 0603 | CRCW06033R30FKEAHP | Vishay | C313752 | 11 |
+| Rext RGB 10Ω 1% 0402 | RCS040210R0FKED | Vishay | C2092600 | 33 |
 | 100Ω 1% 0402 | AC0402FR-07100RL | YAGEO | C144808 | 55 |
 | 100nF/50V X7R 0402 | GCM155R71H104KE02D | Murata | C85858 | 11 |
 | 1µF/25V X7R 0603 | GCM188R71E105KA64D | Murata | C85862 | 11 |
@@ -511,12 +522,7 @@ The module uses a **TLV76701QWDRBRQ1** (TLV767-Q1 family, AEC-Q100) LDO to provi
 Same core topology as the DRL board (see [Shared Circuit Building Blocks](#bcr421ufdq--csd25501f3-constant-current-channel-topology)), with one structural change: 3 LED packages in series per channel instead of 1 package per set of channels.
  
 - **One WS2814F** drives all 4 channels (R, G, B, W) for the module (swapped from WS2814B — package too large for this board's footprint; WS2814F confirmed 8-pin package). Pin names are the same as WS2814B (OUTR/OUTG/OUTB/OUTW/GND/DOUT/DIN/VDD), and VDD range (3.7–5.3V) plus OUTx sink current (16.5mA typ, 15.5–17.5mA range) match WS2814B, so the R5/C1 series-resistor-into-VDD network carries over from DRL unchanged.
-- **Data order difference (WS2814F vs. WS2814B) — requires OUTx→LED pin reassignment:** WS2814B latches its 32-bit frame in R,G,B,W byte order; WS2814F latches in **W,R,G,B** order. To keep both boards receiving identical RGBW-ordered packets from the WLED controller (no firmware change), DemonEye's OUTx pins must be cross-wired to the LED color inputs as follows:
-  - OUTW → LED **Red** input
-  - OUTR → LED **Green** input
-  - OUTG → LED **Blue** input
-  - OUTB → LED **White** input
-  (Each WS2814F output pin ends up driving the color whose data byte actually lands in that pin's latch position, given the WRGB frame order.)
+- **Data order difference (WS2814F vs. WS2814B):** WS2814B takes its 32-bit frame in R,G,B,W order and WS2814F in W,R,G,B order. The outputs on each board are wired so that both accept the same data, in the order red, white, blue, green. On DemonEye that is OUTW → Red, OUTR → White, OUTG → Blue, OUTB → Green. See the table in [LED Circuit Architecture (DRL)](#led-circuit-architecture-drl)
 - **Per channel current path:** LDO rail (12V) → LED1 → LED2 → LED3 (same color, 3 packages in series) → BCR421UFDQ OUT pin → Rext → GND. Identical regulation topology to DRL; the difference is 3 series LED voltage drops in the current path instead of 1.
 - **Channel current (confirmed):** 125mA, equal across all 4 channels (R, G, B, W) — see [Thermal Management (DemonEye)](#thermal-management-demoneye) for the derivation. Total LDO output current = 4 × 125mA = 500mA, exactly half of the TLV76701QWDRBRQ1's 1A rating.
 - **Per-channel switch FET:** CSD25501F3, used identically to DRL — gates the BCR421UFDQ EN pin, driven by WS2814F OUTx through the same RC network / signal-inversion logic as DRL. One CSD25501F3 per channel (4 total), separate from the master Inhibit/HSS FET.
@@ -586,6 +592,9 @@ Note: LED package figures use typical Vf (per-package self-heating, independent 
  
 - **Controller:** ESP32-S3 running WLED — separate board, independently powered, sends WS281x data to both the DRL board and DemonEye board
 - **Protocol:** WS281x single-wire to WS2814B (DRL) / WS2814F (DemonEye) chain
+- **Series connection (optional):** WLED → DemonEye → DRL. DemonEye is then LED 1 and the DRL is LEDs 2-12. Each board also works on its own output
+- **Color order:** Color Order **RGB**, Swap **W & R**, which sends red, white, blue, green. "W & G" is wrong despite its name, because WLED swaps byte positions. From the WLED source code; not yet tested on hardware
+- **White:** "Auto-calculate W channel from RGB" set to **Accurate**, so plain white uses only the white LED. This gives the most light for the heat
 - **DRL mode:** White channel full brightness + optional RGB trim
 - **Turn signal:** RGB amber (Red+Green) sequential animation — supplementary to OEM turn signal and fender side markers; no regulatory brightness requirement
 - **DRL board on/off:** Board powered from CLL relay. Confirmed by observation that CLL remains active with headlights off, consistent with correct DRL behavior (board should be powered whenever DRL is meant to operate, independent of headlight state). WLED sends data regardless; board simply doesn't respond when unpowered.
@@ -598,10 +607,12 @@ Note: LED package figures use typical Vf (per-package self-heating, independent 
  
 | Item | Board | Status | Notes |
 |------|-------|--------|-------|
-| Rext power rating | DRL | **Must fix before ordering** | White 4.02Ω 0402 dissipates 113-225mW against a 62.5mW rating; the 13Ω parts are marginal. See [Thermal Budget (DRL)](#thermal-budget-drl) |
-| Brightness limit | DRL | **Must settle before use** | About 25% white-only or 11% all-channel at 70°C by estimate. Set the WLED limit so that it survives a reset; consider a temperature sensor on the board |
+| Rext power rating | DRL | **Resolved** | Replaced 26 December 2026: white 3.3Ω 0603 0.33W, colours 10Ω 0402 0.2W. See [Thermal Budget (DRL)](#thermal-budget-drl) |
+| WS2814B output remap | DRL | **Resolved** | All four outputs re-routed on all 22 circuits, 26 December 2026. See [LED Circuit Architecture (DRL)](#led-circuit-architecture-drl) |
+| DRL brightness rule | DRL | **Post-build** | FMVSS 108 S7.10.13 (2017 edition) requires at least 500 cd at H-V and no more than 3,000 cd anywhere in the beam. Measure through the light bar with the board fully warm |
+| Brightness limit | DRL | **Must settle before use** | About 24% white-only or 10% all-channel at 70°C by estimate. Set the WLED limit so that it survives a reset; consider a temperature sensor on the board |
 | Prototype thermal validation | DRL | **Post-build** | Start at low brightness. Measure board, LED and converter temperature in the closed headlamp, and the real enclosure temperature |
-| LED current | DRL | **Post-build** | Measure white and colour channel current; expected about 175mA and 70mA |
+| LED current | DRL | **Post-build** | Measure white and colour channel current; expected about 190mA and 85mA |
 | LED part variant | Both | **Pending** | The "-274" datasheet (300mA, 3600mW) and the one LCSC lists for C17645191 (no suffix, 400mA, 5000mW) may be different variants. This document uses the lower "-274" ratings, which are safe for either |
 | Connector parts | DRL | **Pending** | Header has no MPN or LCSC number in the schematic; choose the mating housing, contacts and wire size, and check the 3A rating |
 | Confirm CLL vs. DRL activation behavior | DRL | **Resolved** | Confirmed by observation: board and LEDs remained powered with headlights off, meaning CLL is active independent of headlight beam state — consistent with correct DRL function. |

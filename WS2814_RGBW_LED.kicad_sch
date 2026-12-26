@@ -1793,7 +1793,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PersonalSchematicSymbolLibrary:WS2814B"
+		(symbol "GR86_DRL:WS2814B_DRL"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1926,7 +1926,7 @@
 					)
 				)
 			)
-			(symbol "WS2814B_0_1"
+			(symbol "WS2814B_DRL_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -7.62)
@@ -1939,7 +1939,7 @@
 					)
 				)
 			)
-			(symbol "WS2814B_1_0"
+			(symbol "WS2814B_DRL_1_0"
 				(pin power_in line
 					(at -2.54 -10.16 90)
 					(length 2.54)
@@ -1977,9 +1977,9 @@
 					)
 				)
 			)
-			(symbol "WS2814B_1_1"
+			(symbol "WS2814B_DRL_1_1"
 				(pin output line
-					(at 10.16 2.54 180)
+					(at 10.16 -5.08 180)
 					(length 2.54)
 					(name "OUTR"
 						(effects
@@ -1997,7 +1997,7 @@
 					)
 				)
 				(pin output line
-					(at 10.16 0 180)
+					(at 10.16 2.54 180)
 					(length 2.54)
 					(name "OUTG"
 						(effects
@@ -2015,7 +2015,7 @@
 					)
 				)
 				(pin output line
-					(at 10.16 -2.54 180)
+					(at 10.16 0 180)
 					(length 2.54)
 					(name "OUTB"
 						(effects
@@ -2033,7 +2033,7 @@
 					)
 				)
 				(pin output line
-					(at 10.16 -5.08 180)
+					(at 10.16 -2.54 180)
 					(length 2.54)
 					(name "OUTW"
 						(effects
@@ -4297,7 +4297,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "13Ω"
+		(property "Value" "10Ω"
 			(at 152.4 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4307,7 +4307,7 @@
 				)
 			)
 		)
-		(property "Footprint" "My Resistors:R_0402_Nominal"
+		(property "Footprint" "My Resistors:R_0402_Dense"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4318,7 +4318,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+		(property "Datasheet" "https://www.vishay.com/docs/20065/rcse3.pdf"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4329,7 +4329,7 @@
 				)
 			)
 		)
-		(property "Description" "13Ω 50V 62.5mW 1% SMD 0402"
+		(property "Description" "10Ω 50V 200mW 1% SMD 0402"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4340,7 +4340,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Vishay"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4351,7 +4351,7 @@
 				)
 			)
 		)
-		(property "MPN" "AC0402FR-0713RL"
+		(property "MPN" "RCS040210R0FKED"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4362,7 +4362,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C226780"
+		(property "LCSC" "C2092600"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4373,7 +4373,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/yageo/AC0402FR-0713RL/5895069"
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=RCS040210R0FKED"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4384,7 +4384,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/ProductDetail/YAGEO/AC0402FR-0713RL?qs=yhV1fb9g%2FKZW48jKLFbY%2Fw%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=RCS040210R0FKED"
 			(at 152.4 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5316,7 +5316,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "4R02"
+		(property "Value" "3R3"
 			(at 170.18 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5326,7 +5326,7 @@
 				)
 			)
 		)
-		(property "Footprint" "My Resistors:R_0402_Nominal"
+		(property "Footprint" "My Resistors:R_0603_Nominal"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5337,7 +5337,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.seielect.com/catalog/SEI-RMCF_RMCP.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/20043/crcwhpe3.pdf"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5348,7 +5348,7 @@
 				)
 			)
 		)
-		(property "Description" "4.02Ω 50V 62.5mW 1% SMD 0402"
+		(property "Description" "3.3Ω 75V 333mW 1% SMD 0603"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5359,7 +5359,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "SEI(Stackpole Elec)"
+		(property "Manufacturer" "Vishay"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5370,7 +5370,7 @@
 				)
 			)
 		)
-		(property "MPN" "RMCF0402FT4R02"
+		(property "MPN" "CRCW06033R30FKEAHP"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5381,7 +5381,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2479519"
+		(property "LCSC" "C313752"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5392,7 +5392,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0402FT4R02/1714690"
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=CRCW06033R30FKEAHP"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5403,7 +5403,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/ProductDetail/SEI-Stackpole/RMCF0402FT4R02?qs=IPgv5n7u5Qb1AhsEiMQrfA%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=CRCW06033R30FKEAHP"
 			(at 170.18 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6144,7 +6144,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "13Ω"
+		(property "Value" "10Ω"
 			(at 134.62 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6154,7 +6154,7 @@
 				)
 			)
 		)
-		(property "Footprint" "My Resistors:R_0402_Nominal"
+		(property "Footprint" "My Resistors:R_0402_Dense"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6165,7 +6165,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+		(property "Datasheet" "https://www.vishay.com/docs/20065/rcse3.pdf"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6176,7 +6176,7 @@
 				)
 			)
 		)
-		(property "Description" "13Ω 50V 62.5mW 1% SMD 0402"
+		(property "Description" "10Ω 50V 200mW 1% SMD 0402"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6187,7 +6187,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Vishay"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6198,7 +6198,7 @@
 				)
 			)
 		)
-		(property "MPN" "AC0402FR-0713RL"
+		(property "MPN" "RCS040210R0FKED"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6209,7 +6209,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C226780"
+		(property "LCSC" "C2092600"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6220,7 +6220,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/yageo/AC0402FR-0713RL/5895069"
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=RCS040210R0FKED"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6231,7 +6231,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/ProductDetail/YAGEO/AC0402FR-0713RL?qs=yhV1fb9g%2FKZW48jKLFbY%2Fw%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=RCS040210R0FKED"
 			(at 134.62 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10060,7 +10060,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "13Ω"
+		(property "Value" "10Ω"
 			(at 116.84 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10070,7 +10070,7 @@
 				)
 			)
 		)
-		(property "Footprint" "My Resistors:R_0402_Nominal"
+		(property "Footprint" "My Resistors:R_0402_Dense"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10081,7 +10081,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+		(property "Datasheet" "https://www.vishay.com/docs/20065/rcse3.pdf"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10092,7 +10092,7 @@
 				)
 			)
 		)
-		(property "Description" "13Ω 50V 62.5mW 1% SMD 0402"
+		(property "Description" "10Ω 50V 200mW 1% SMD 0402"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10103,7 +10103,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Vishay"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10114,7 +10114,7 @@
 				)
 			)
 		)
-		(property "MPN" "AC0402FR-0713RL"
+		(property "MPN" "RCS040210R0FKED"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10125,7 +10125,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C226780"
+		(property "LCSC" "C2092600"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10136,7 +10136,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/yageo/AC0402FR-0713RL/5895069"
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=RCS040210R0FKED"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10147,7 +10147,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/ProductDetail/YAGEO/AC0402FR-0713RL?qs=yhV1fb9g%2FKZW48jKLFbY%2Fw%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=RCS040210R0FKED"
 			(at 116.84 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10258,7 +10258,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PersonalSchematicSymbolLibrary:WS2814B")
+		(lib_id "GR86_DRL:WS2814B_DRL")
 		(at 147.32 127 270)
 		(mirror x)
 		(unit 1)
