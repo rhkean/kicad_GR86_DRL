@@ -23,7 +23,15 @@ Values are per board.
 
 ## Connector
 
-CN101 (right board) and CN201 (left board) are 4-pin, 2.0 mm JST PA headers (BM04B-PASS).
+CN101 (right board) and CN201 (left board) are 4-pin, 2.0 mm JST PA headers.
+
+| Part | Number | LCSC |
+|---|---|---|
+| Header on the board | BM04B-PASS-1-TFT(LF)(SN) | C265298 |
+| Plug | PAP-04V-S | C161865 |
+| Plug contacts | SPHD-001T-P0.5 | C246755 |
+
+Use 22 AWG wire for power and ground. The connector is rated for 3 A at that size, and to 85 °C including its own heating. The header is 8.9 mm tall and the wires leave from the top, so the light bar needs an opening above it.
 
 | Pin | Signal | Notes |
 |---|---|---|
@@ -97,9 +105,10 @@ The US rule for daytime running lights (FMVSS 108, 2017 edition) requires at lea
 
 ## Before ordering
 
-- [ ] Choose the connector's part number and its mating housing, contacts and wire. Check the current rating
-- [ ] Confirm the converter part: the schematic value says S3, but the part number is for the S5. Either works
-- [ ] Generate the Gerbers, BOM and placement file
+- [ ] **Do this first:** open the headlamp and confirm the connector lines up with the opening in the light bar. Do not order until this is checked. Its centre is 9.4 mm from LED 7 towards LED 8, and 13.2 mm from the line of LEDs
+- [ ] Combine both DRL boards and the DemonEye board into one panel, with one set of Gerbers, one BOM and one placement file. JLCPCB's minimum assembly order is 2, and one combined design tends to cost less than separate orders. Both designs are 1.6 mm, single-layer aluminium
+- [ ] In the combined BOM, give each LCSC number one line only, because each reel loaded costs extra. Checked 26 December 2026: no value and size uses two different part numbers across the boards. Check again if parts change
+- [ ] Generate the Gerbers, BOM and placement file from the combined panel
 
 ### To verify on the first board
 

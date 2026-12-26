@@ -1766,7 +1766,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 127 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -1777,7 +1777,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 127 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -1788,7 +1788,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
 			(at 127 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -1799,7 +1799,18 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
+			(at 127 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 127 96.52 0)
 			(hide yes)
 			(show_name no)

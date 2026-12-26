@@ -1130,7 +1130,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2012,7 +2012,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2216,7 +2216,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2443,7 +2443,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2670,7 +2670,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2897,7 +2897,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3708,7 +3708,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5855,7 +5855,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7381,7 +7381,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7585,7 +7585,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7812,7 +7812,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8016,7 +8016,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8551,7 +8551,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10655,7 +10655,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12479,7 +12479,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12706,7 +12706,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14034,7 +14034,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14631,7 +14631,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15799,7 +15799,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17478,7 +17478,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17491,7 +17491,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17504,7 +17504,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f3db0fa-1c61-4519-858c-4543ca4d7301")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17517,7 +17530,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18483,7 +18496,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19428,7 +19441,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19702,7 +19715,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19715,7 +19728,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19728,7 +19741,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f3fb5b1-9e7b-4adb-9f0d-20e467ee6e94")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19741,7 +19767,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21742,7 +21768,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22919,7 +22945,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23146,7 +23172,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24510,7 +24536,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24737,7 +24763,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24941,7 +24967,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25145,7 +25171,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25372,7 +25398,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25599,7 +25625,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26600,7 +26626,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26613,7 +26639,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26626,7 +26652,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "403f3577-390c-44c4-8144-84643d65009d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26639,7 +26678,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27962,7 +28001,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28166,7 +28205,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28763,7 +28802,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30688,7 +30727,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30701,7 +30740,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30714,7 +30753,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1a2d739-1d6b-458e-84ef-326c96130359")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30727,7 +30779,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35012,7 +35064,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35025,7 +35077,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35038,7 +35090,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31559e46-50dd-4565-b447-1957ca1abf71")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35051,7 +35116,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -36017,7 +36082,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -36291,7 +36356,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -36304,7 +36369,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -36317,7 +36382,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d0666b8-f348-419f-8c8a-ae321d281784")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -36330,7 +36408,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -37296,7 +37374,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -40602,7 +40680,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42480,7 +42558,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42707,7 +42785,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -44720,7 +44798,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -46345,7 +46423,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -46857,7 +46935,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -47084,7 +47162,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -48900,7 +48978,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -49497,7 +49575,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -50032,7 +50110,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -50236,7 +50314,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -51035,7 +51113,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -52181,7 +52259,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -52385,7 +52463,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -53836,7 +53914,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/e4de3df510628a1e257c9d5bb31eddbd.pdf?productCode=C265298"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -53860,7 +53938,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "JST"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -53873,7 +53951,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "BM04B-PASS-1-TFT(LF)(SN)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -53886,7 +53964,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C265298"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -53899,7 +53977,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" ""
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=BM04B-PASS-1-TFT"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -53912,7 +53990,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" ""
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=BM04B-PASS-1-TFT"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -53925,7 +54003,7 @@
 				)
 			)
 		)
-		(property "Receptacle" ""
+		(property "Receptacle" "JST PAP-04V-S (LCSC C161865), contacts SPHD-001T-P0.5 (LCSC C246755), 22 AWG for power and ground"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -54580,7 +54658,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -54807,7 +54885,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -55752,7 +55830,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -55979,7 +56057,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -57072,7 +57150,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/e4de3df510628a1e257c9d5bb31eddbd.pdf?productCode=C265298"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -57096,7 +57174,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "JST"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -57109,7 +57187,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "BM04B-PASS-1-TFT(LF)(SN)"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -57122,7 +57200,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C265298"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -57135,7 +57213,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" ""
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=BM04B-PASS-1-TFT"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -57148,7 +57226,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" ""
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=BM04B-PASS-1-TFT"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -57161,7 +57239,7 @@
 				)
 			)
 		)
-		(property "Receptacle" ""
+		(property "Receptacle" "JST PAP-04V-S (LCSC C161865), contacts SPHD-001T-P0.5 (LCSC C246755), 22 AWG for power and ground"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -57446,7 +57524,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -58761,7 +58839,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -60802,7 +60880,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -62893,7 +62971,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -63120,7 +63198,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -65362,7 +65440,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -65589,7 +65667,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -66007,7 +66085,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -66234,7 +66312,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -67833,7 +67911,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -68407,7 +68485,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -70426,7 +70504,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -70961,7 +71039,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -71188,7 +71266,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "0Ω"
+		(property "Value" "0R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -71772,7 +71850,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -72614,7 +72692,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -73876,7 +73954,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -74687,7 +74765,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -76996,7 +77074,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -77508,7 +77586,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -78592,7 +78670,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -78796,7 +78874,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -79000,7 +79078,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -80176,7 +80254,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -83166,7 +83244,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -83393,7 +83471,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -83620,7 +83698,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -83847,7 +83925,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -84444,7 +84522,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -87354,7 +87432,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -87558,7 +87636,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -88427,7 +88505,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -88631,7 +88709,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -89228,7 +89306,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -89812,7 +89890,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -90039,7 +90117,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -90623,7 +90701,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -92305,7 +92383,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -93930,7 +94008,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -94157,7 +94235,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -94408,7 +94486,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -94421,7 +94499,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -94434,7 +94512,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2a8d45d-46fa-44a8-aefa-8a9845f180da")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -94447,7 +94538,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -95783,7 +95874,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -96532,7 +96623,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -96783,7 +96874,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -96796,7 +96887,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -96809,7 +96900,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "960ae2d8-6a34-4034-904e-1deae731ff1c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -96822,7 +96926,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -97788,7 +97892,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -99040,7 +99144,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -99267,7 +99371,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -100542,7 +100646,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -101126,7 +101230,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -102807,7 +102911,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -104834,7 +104938,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -105779,7 +105883,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -107450,7 +107554,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -107677,7 +107781,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -107881,7 +107985,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -108750,7 +108854,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -109324,7 +109428,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -109528,7 +109632,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -110488,7 +110592,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -112424,7 +112528,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -113008,7 +113112,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -113212,7 +113316,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -118399,7 +118503,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -119291,7 +119395,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -122993,7 +123097,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -124267,7 +124371,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -125182,7 +125286,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -126444,7 +126548,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -127028,7 +127132,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -127612,7 +127716,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -127816,7 +127920,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -129399,7 +129503,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -129626,7 +129730,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -129830,7 +129934,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -130414,7 +130518,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -131969,7 +132073,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -132173,7 +132277,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -134023,7 +134127,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -134250,7 +134354,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -134784,7 +134888,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -135751,7 +135855,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -136192,7 +136296,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -136727,7 +136831,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "0Ω"
+		(property "Value" "0R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -137155,7 +137259,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -137382,7 +137486,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -138952,7 +139056,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -140048,7 +140152,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -140655,7 +140759,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -141229,7 +141333,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -142781,7 +142885,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -143378,7 +143482,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -145602,7 +145706,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -147427,7 +147531,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -148903,7 +149007,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -149107,7 +149211,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -149334,7 +149438,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -150216,7 +150320,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -150420,7 +150524,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -151004,7 +151108,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -151974,7 +152078,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -152178,7 +152282,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -152405,7 +152509,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -154309,7 +154413,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -155428,7 +155532,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -155940,7 +156044,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -156475,7 +156579,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -156702,7 +156806,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -156906,7 +157010,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -158119,7 +158223,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -159103,7 +159207,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -159307,7 +159411,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -159511,7 +159615,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -161081,7 +161185,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -162075,7 +162179,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -162993,7 +163097,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -163220,7 +163324,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -163447,7 +163551,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -164682,7 +164786,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -164909,7 +165013,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -165506,7 +165610,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -165733,7 +165837,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -166653,7 +166757,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -167846,7 +167950,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -167859,7 +167963,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -167872,7 +167976,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18945a75-8b48-477f-be72-dc65448f889d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -167885,7 +168002,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -171258,7 +171375,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -172748,7 +172865,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -173283,7 +173400,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -175571,7 +175688,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPSM33620S5QRDNRQ1"
+		(property "MPN" "TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -175584,7 +175701,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C51956999"
+		(property "LCSC" "C49261907"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -175597,7 +175714,20 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" "https://www.digikey.com/en/products/detail/texas-instruments/TPSM33620S5QRDNRQ1/27687227"
+		(property "Substitute" "TPSM33620S5QRDNRQ1 (LCSC C51956999) can be substituted, depending on availability"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10538a01-740b-4fc0-9dcf-ccc567709945")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -175610,7 +175740,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPSM33620S5QRDNRQ1?qs=PBDs2xEllI8AG1MPthcwcg%3D%3D"
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=TPSM33620S3QRDNRQ1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -176576,7 +176706,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "100R"
 			(at 0 1 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -177325,7 +177455,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10R"
 			(at 0 1 180)
 			(unlocked yes)
 			(layer "F.Fab")

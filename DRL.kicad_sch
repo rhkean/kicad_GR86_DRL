@@ -2804,7 +2804,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/e4de3df510628a1e257c9d5bb31eddbd.pdf?productCode=C265298"
 			(at 76.2 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -2826,7 +2826,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "JST"
 			(at 76.2 48.26 90)
 			(hide yes)
 			(show_name no)
@@ -2837,7 +2837,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "BM04B-PASS-1-TFT(LF)(SN)"
 			(at 76.2 48.26 90)
 			(hide yes)
 			(show_name no)
@@ -2848,7 +2848,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C265298"
 			(at 76.2 48.26 90)
 			(hide yes)
 			(show_name no)
@@ -2859,7 +2859,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 1" ""
+		(property "Distributor Link 1" "https://www.digikey.com/en/products/result?keywords=BM04B-PASS-1-TFT"
 			(at 76.2 48.26 90)
 			(hide yes)
 			(show_name no)
@@ -2870,7 +2870,7 @@
 				)
 			)
 		)
-		(property "Distributor Link 2" ""
+		(property "Distributor Link 2" "https://www.mouser.com/c/?q=BM04B-PASS-1-TFT"
 			(at 76.2 48.26 90)
 			(hide yes)
 			(show_name no)
@@ -2881,7 +2881,7 @@
 				)
 			)
 		)
-		(property "Receptacle" ""
+		(property "Receptacle" "JST PAP-04V-S (LCSC C161865), contacts SPHD-001T-P0.5 (LCSC C246755), 22 AWG for power and ground"
 			(at 76.2 48.26 90)
 			(hide yes)
 			(show_name no)
@@ -3654,7 +3654,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "0Ω"
+		(property "Value" "0R"
 			(at 73.66 38.1 90)
 			(show_name no)
 			(do_not_autoplace no)

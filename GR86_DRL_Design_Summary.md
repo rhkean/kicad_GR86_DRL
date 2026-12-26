@@ -228,7 +228,7 @@ Where $R_{INT}$ = 95Ω typ, $V_{DROP}$ = 0.95V typ (datasheet spec, 10mA test co
 | Board total at 5.4V, white only | 2.2A | 3.4A |
 | 12V input current, all channels (14.1V / 12.08V) | 2.2A / 2.6A | 3.1A / 3.6A |
  
-**Wire sizing:** 18AWG was specified for the original connector. The JST PA contacts now used take smaller wire and are rated about 3A, so confirm both against the contact datasheet. The formula upper bound (3.1-3.6A with every channel at 100%) is above that rating, so the brightness limit protects the connector as well as the LEDs. **Fuse:** 5A protects 18AWG; recheck it if the wire gets smaller.
+**Wire sizing:** 18AWG was specified for the original connector. The JST PA contacts now used take 22-26 AWG and are rated 3A with 22 AWG, so use 22 AWG for power and ground. The formula upper bound (3.1-3.6A with every channel at 100%) is above that rating, so the brightness limit protects the connector as well as the LEDs. **Fuse:** 5A protects 18AWG; recheck it if the wire gets smaller.
  
 ### Thermal Budget (DRL)
  
@@ -297,7 +297,7 @@ Both parts are AEC-Q200. The ratings fall above 70°C, but the expected (curve) 
  
 | Parameter | Value | Notes |
 |-----------|-------|-------|
-| Module | TPSM33620S5QRDNRQ1 | 3-36V in (40V absolute max), 2A, AEC-Q100, inductor and boot capacitor built in |
+| Module | TPSM33620S3QRDNRQ1 | 3-36V in (40V absolute max), 2A, AEC-Q100, inductor and boot capacitor built in |
 | Quantity | 5 per board, 10 per panel | |
 | Vout | 5.42V | 1V × (1 + 44.2k/10k) |
 | Rfbt / Rfbb | 44.2kΩ / 10kΩ, 1%, 0201 | In parallel 8.2kΩ, inside TI's 5-10kΩ range for adjustable mode |
@@ -310,7 +310,7 @@ Both parts are AEC-Q200. The ratings fall above 70°C, but the expected (curve) 
 | EN | Tied to VIN | Always on |
 | PGOOD | GND | Unused, allowed by TI |
  
-- **S3 or S5:** either works. The suffix only sets the fixed voltage used without a divider (3.3V or 5V). The schematic value says S3, while the MPN and LCSC number are for the S5. If ordering the S3, use its own LCSC number.
+- **S3 or S5:** either works, because the suffix only sets the fixed voltage used without a divider (3.3V or 5V). The S3 (C49261907) is specified because it had slightly more stock on 26 December 2026 (69 against 63). The S5 (C51956999) can be substituted, depending on availability; a "Substitute" field in the schematic says so.
 - **Why five modules:** the heat is spread along the board, each 5.4V rail is short, and there is no tall external inductor.
 - **Load margin:** the most heavily loaded module (PS3) needs 1.4-1.9A of its 2A rating.
 - **Load dump:** the TVS clamps at 30.6V, below the module's 36V operating limit.
@@ -462,7 +462,7 @@ Build the harness from this table, not from an older copy of this document. The 
  
 | Component | MPN | Manufacturer | LCSC | Qty |
 |-----------|------------|--------------|------|-----|
-| Buck module | TPSM33620S5QRDNRQ1 | Texas Instruments | C51956999 | 5 |
+| Buck module (S5 version, C51956999, can be substituted) | TPSM33620S3QRDNRQ1 | Texas Instruments | C49261907 | 5 |
 | Rfbt 44.2kΩ 1% 0201 | AC0201FR-0744K2L | YAGEO | C226551 | 5 |
 | Rfbb 10kΩ 1% 0201 | AC0201FR-0710KL | YAGEO | C144833 | 5 |
 | Cff 10pF/50V C0G 0201 | GCM0335C1H100FA16D | Murata | C3847895 | 5 |
@@ -489,8 +489,9 @@ Build the harness from this table, not from an older copy of this document. The 
  
 | Component | MPN | Manufacturer | LCSC | Qty |
 |-----------|------------|--------------|------|-----|
-| Board header, 1×04 | BM04B-PASS (JST PA 2.0mm); no MPN or LCSC number in the schematic yet | JST | — | 1 |
-| Mating housing and contacts | **TBD** — JST PA series | JST | — | 1 + 4 |
+| Board header, 1×04 | BM04B-PASS-1-TFT(LF)(SN) | JST | C265298 | 1 |
+| Mating housing (not on the board) | PAP-04V-S | JST | C161865 | 1 |
+| Mating contacts, 22-26 AWG (not on the board) | SPHD-001T-P0.5 | JST | C246755 | 4 |
  
 ---
  
@@ -614,7 +615,8 @@ Note: LED package figures use typical Vf (per-package self-heating, independent 
 | Prototype thermal validation | DRL | **Post-build** | Start at low brightness. Measure board, LED and converter temperature in the closed headlamp, and the real enclosure temperature |
 | LED current | DRL | **Post-build** | Measure white and colour channel current; expected about 190mA and 85mA |
 | LED part variant | Both | **Pending** | The "-274" datasheet (300mA, 3600mW) and the one LCSC lists for C17645191 (no suffix, 400mA, 5000mW) may be different variants. This document uses the lower "-274" ratings, which are safe for either |
-| Connector parts | DRL | **Pending** | Header has no MPN or LCSC number in the schematic; choose the mating housing, contacts and wire size, and check the 3A rating |
+| Connector parts | DRL | **Resolved** | Header BM04B-PASS-1-TFT(LF)(SN) (C265298), housing PAP-04V-S (C161865), contacts SPHD-001T-P0.5 (C246755), 22 AWG for power and ground. The header is 8.9mm tall, more than the general 8.64mm clearance, but the light bar has a raised opening above it |
+| Connector position | DRL | **Pending** | Must be checked against the light bar opening before ordering. This means opening the headlamp, so it is planned for order time |
 | Confirm CLL vs. DRL activation behavior | DRL | **Resolved** | Confirmed by observation: board and LEDs remained powered with headlights off, meaning CLL is active independent of headlight beam state — consistent with correct DRL function. |
 | Confirm DRL pin's actual downstream function | DRL | **Pending** | Working theory: DRL pin drives a transistor gate/base selecting between a low-current default state (~11.6mA measured) and full brightness (~250mA measured) on the MAX16833C's current reference — not confirmed by tracing the actual circuit (runs under a metal shield). Not required for the corrected power-tap plan, but worth resolving for full documentation accuracy. |
 | Confirm OEM current measurements against possible internal PWM dimming | DRL | **Pending** | ~11.6mA and ~250mA readings were taken on a DC multimeter (average-reading). If the MAX16833C PWM-dims the LED string internally, these won't distinguish that from genuine continuous current — recommend scope verification across the shunt if precision matters for future comparisons. |
