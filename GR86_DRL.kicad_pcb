@@ -184006,7 +184006,7 @@
 		(layer "Edge.Cuts")
 		(uuid "8ab0c7a6-f250-407c-810a-09c4b12f3870")
 	)
-	(gr_text "v0.5.0.0"
+	(gr_text "v0.6.0.0"
 		(locked yes)
 		(at 33.8 104.75 0)
 		(layer "F.SilkS")
@@ -184019,7 +184019,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "v0.5.0.0"
+	(gr_text "v0.6.0.0"
 		(locked yes)
 		(at 33.6 109.15 180)
 		(layer "F.SilkS")

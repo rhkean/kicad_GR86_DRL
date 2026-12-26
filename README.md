@@ -4,7 +4,7 @@ Replacement daytime running light (DRL) boards for the headlamps of a 2024 Toyot
 
 It is designed to work together with the matching [DemonEye board](https://github.com/rhkean/kicad_DemonEye). See [use with the DemonEye board](#use-with-the-demoneye-board).
 
-**Status:** marked v0.5.0.0. The design checks are clean, but this version has not been built or tested. See [before ordering](#before-ordering).
+**Status:** v0.6.0.0. The design checks are clean, but this version has not been built or tested. See [before ordering](#before-ordering).
 
 ## Specifications
 
@@ -108,6 +108,13 @@ The US rule for daytime running lights (FMVSS 108, 2017 edition) requires at lea
 - [ ] Board, LED and converter temperature against brightness, starting low
 - [ ] Air temperature inside the closed headlamp
 - [ ] Light output against the rule above
+
+## Version history
+
+| Version | Notes |
+|---|---|
+| v0.5.0.0 | July 2026 design with five converters. Colours do not match DemonEye, and the LED resistors are overloaded; do not use |
+| v0.6.0.0 | Outputs remapped to match DemonEye, larger LED resistors, brighter white and colours, converted to KiCad 10 |
 
 ## Files
 
