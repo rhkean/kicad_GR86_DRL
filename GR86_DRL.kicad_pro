@@ -78,11 +78,11 @@
       ],
       "drc_exclusions": [
         [
-          "unconnected_items|214614000|96126000|F.Cu|4|57119ca5-4a2b-49cb-9028-4b104d00e01a|2ed07849-400f-4142-836b-f4b91779eacf",
+          "unconnected_items|214614000|96126000|F.Cu|4|827235b0-4c0c-49c4-ad13-6bff158e4d34|2ed07849-400f-4142-836b-f4b91779eacf",
           "excluded bc there are 2 boards in the drawing"
         ],
         [
-          "unconnected_items|270946302|97714165|F.Cu|4|b580f9b9-2080-4f27-aa58-c8f2a4ff3467|3398e9e6-af09-4db8-9e16-05524e1d806e",
+          "unconnected_items|285838317|105248651|F.Cu|4|b580f9b9-2080-4f27-aa58-c8f2a4ff3467|3398e9e6-af09-4db8-9e16-05524e1d806e",
           "excluded bc there are 2 boards in the drawing"
         ]
       ],
